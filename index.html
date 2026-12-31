@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#2a1c24">
+<title>Downfall: Conquest of the Third Reich</title>
+<link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div id="app">
+  <canvas id="map"></canvas>
+  <div id="hud">
+    <div id="hud-l"><button id="b-menu" class="ib" title="Menú">☰</button><span id="h-turn"></span></div>
+    <div id="hud-c"><span id="h-who"></span><span id="h-info"></span></div>
+    <div id="hud-r"><button id="b-hand" class="ib" title="Cartas">🂠</button><button id="b-orders" class="ib" title="Órdenes">⚑</button><button id="b-track" class="ib" title="Pistas">≡</button><button id="b-log" class="ib" title="Registro">📜</button></div>
+  </div>
+  <div id="zoomc"><button class="ib" id="z-in">+</button><button class="ib" id="z-out">−</button><button class="ib" id="z-fit">⌖</button></div>
+  <div id="sheet"><div id="sheet-h"><span id="sheet-t"></span><span id="sheet-x"></span></div><div id="sheet-b"></div></div>
+  <div id="menu" class="open">
+    <div id="cover">
+      <div class="cv-map"></div>
+      <div class="cv-fan"><img class="c1" src="img/Soviet 1Tk.png" alt=""><img class="c2" src="img/OKH 1Pz.png" alt=""><img class="c3" src="img/OKW 5Pz.png" alt=""><img class="c4" src="img/West BR 8.png" alt=""></div>
+    </div><div class="cv-shade"></div>
+    <div class="cv-title"><div class="eyebrow">GMT Games</div><h1>DOWN<span>FALL</span></h1><div class="sub">☕ Conquest of the Third Reich</div></div>
+    <div class="mb cozy" id="menu-body"></div>
+  </div>
+  <div id="modal-wrap"></div>
+  <div id="toast"></div>
+</div>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body></html>

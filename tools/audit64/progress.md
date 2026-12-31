@@ -1,0 +1,11 @@
+# progress audit64
+- [setup] carpeta, lib.js (ENGINE manda, default rel3 v070), h61/players61 copiados, engine_pretty.js = prettier v070 de audit63.
+- [t1] mov64.js (modelo propio DFS de alcance + stackOk) + cmp_reach.js: 400 estados aleatorios, 15 356 comparaciones, 0 diffs (alcance, pays partisanos, destinos, apilamiento). Falta: avance (A06/A07), S08 (¡es suministro, no movimiento!) y S25 (p2p).
+- [t1] supdiff64.js (suministro terrestre con terreno difícil, DFS propio): 2739 casos, 0 diffs (S08 se ataca con esta sonda).
+- [t6] 24 partidas lanzadas en bg (jobs.txt, out/games.log, out/g/*.json + .pre.json capturas de declaración) semillas 19001-19004.
+- [t1] advprobe.js/advlib.js (avance: opciones, máx.2, apilamiento, decisión) 342 casos/164 avances/580 decisiones 0 diffs; beachadv64.js (Eje vs playa, A06) 324 casos 0 diffs; support64.js (S25) ok.
+- [t2] fig64.js (Recruit y Mechanize figuras p.25) 25/25 ok. airdrop64.js: destinos y resolución OK; HALLAZGO V1 W19-AIR-COUNT: Ac() cuenta sólo aéreos con hex (ignora UK/Oriente Medio) -> 196/400 casos difieren. Falta: parche v071, repro_w19.js.
+- [t2] rebase64.js (figura p.14: {2735,2836,2936}) ok; airrange64.js 12000 comps 0 diffs (4/5 hexes, UK, ME).
+- [t3] ovlinit64.js (p2p Báltico/Negro forzado, 26 casos, 0 fallos); ovlmon64.js+run_ovl.js monitor de partidas Overlord (semillas 19101-19103 x normal/extremo en bg, out/ovl.log).
+- [t4] mapscan64.py/railclass64.py/railcont64.py/rivthick64.py (muestreo sistemático de píxeles en 1 473 lados tierra-tierra; continuidad de raíl blanca+ticks, separa bien: 95% de los 424 raíles del motor detectados, 6 candidatos extra). Revisión visual: FALTAN raíles 2516|2517 (Génova–Spezia) y 3718|3719 (Odense–Copenhague, cruza el estrecho); SOBRAN 3433|3532 y 3113|3214; río candidato 2841|2842 (Terek, medio). 3010|3109 confirmado (cruza junto al vértice 3109/3110/3010 pero sobre el lado 3109|3010). 3415|3515 raíl confirmado. Falta: parche engine_v071.js, W19-AIR-COUNT en parche.
+- [fin] v071 verificado con todas las sondas; docs escritos; mutantes 96 (72 det/21 eq/3 NOVERIF)

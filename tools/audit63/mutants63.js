@@ -1,0 +1,90 @@
+// audit63 — mutantes sobre engine_pretty.js (copia prettier de v069; hash de partida idéntico al bundle original)
+const M=[];const m=(id,desc,find,repl,opt)=>M.push({id,desc,find,repl,...(opt||{})});
+// ---- suministro (traceSupply)
+m('S01','suministro: 4 hexes por tierra en vez de 3','if (h.n >= 3 && !g) continue;','if (h.n >= 4 && !g) continue;');
+m('S02','suministro: 2 hexes por tierra','if (h.n >= 3 && !g) continue;','if (h.n >= 2 && !g) continue;');
+m('S03','suministro: se puede atravesar hex con unidad enemiga','          if (\n            b.has(m) ||\n            (r.avoidPart','          if (\n            false ||\n            (r.avoidPart');
+m('S04','suministro: ZOC enemiga ignorada','(c.has(m) && !p.has(m)) ||\n            (!x(m) && !y(m))','false ||\n            (!x(m) && !y(m))');
+m('S05','suministro: ZOC enemiga bloquea aunque haya unidad amiga','(c.has(m) && !p.has(m)) ||\n            (!x(m) && !y(m))','c.has(m) ||\n            (!x(m) && !y(m))');
+m('S06','suministro: el control del hex no importa','(!x(m) && !y(m))\n          )\n            continue;','false\n          )\n            continue;');
+m('S07','terreno difícil: sólo se mira el hex destino','(ss(e.hexes[m], A(m)) || ss(e.hexes[h.h], A(h.h))) && !j.rail','ss(e.hexes[m], A(m)) && !j.rail');
+m('S08','terreno difícil: sólo se mira el hex origen','(ss(e.hexes[m], A(m)) || ss(e.hexes[h.h], A(h.h))) && !j.rail','ss(e.hexes[h.h], A(h.h)) && !j.rail');
+m('S09','Libia no es siempre buen tiempo','A = (F) =>\n              /^(Egypt|Libya)/','A = (F) =>\n              /^(Egypt)/');
+m('S10','Egipto/Libia sujetos al clima','? "fair"\n                : r.weather','? r.weather\n                : r.weather');
+m('S11','Mulberry fuente para cualquier nación','(d === "MULBERRY" && ["US", "CA", "UK"].includes(a))','(d === "MULBERRY")');
+m('S12','Mulberry fuente sólo US/CA (no UK)','(d === "MULBERRY" && ["US", "CA", "UK"].includes(a))','(d === "MULBERRY" && ["US", "CA"].includes(a))');
+m('S13','fuente de suministro sin control de ideología','            r.controlOf(h) === r.ideology\n          );\n        };','            true\n          );\n        };');
+m('S14','cabeza de playa simple sirve siempre como puerto','(!v.beachheadPort ||\n            r.allowBeach ||','(true ||\n            r.allowBeach ||');
+m('S15','Mulberry no habilita el puerto de playa','(r.flag && r.flag(h.h) === "MULBERRY")','false');
+m('S16','puerto sin flota lista','!r.readyFleetIn(m) ||\n              (h.arr','false ||\n              (h.arr');
+m('S17','sin restricción de tránsito entre mares','(h.arr && r.seaTransit && !r.seaTransit(h.arr, m))','false');
+m('S18','suministro marítimo a área sin comprobar bandera nacional','(r.isAir || w.flags.includes(a)) &&','true &&');
+m('S19','flota no lista cuenta para mar','!g.area ||\n          !g.ready ||\n          g.sunk ||','!g.area ||\n          g.sunk ||');
+m('S20','flota hundida cuenta para mar','!g.area ||\n          !g.ready ||\n          g.sunk ||','!g.area ||\n          !g.ready ||');
+m('S21','Overlord: Oeste usa también Báltico/Negro','? !b.includes(g)\n            : r.noOvSeas','? true\n            : r.noOvSeas');
+m('S22','Overlord: bando no occidental con flota en mar ajeno','u.has(g),','u.has(g) || (e.scenario === "Overlord" && a === "SOV"),');
+m('S23','insignia de suministro: lado equivocado','e.back ? l.supplyBack : l.supplyFront','e.back ? l.supplyFront : l.supplyBack');
+m('S24','área Oeste: Mulberry no es fuente','if (["US", "CA", "UK"].includes(s))\n              for','if (false)\n              for');
+m('S25','área Oeste: puerto de entrada sin ruta por tierra inicial 3','startN: 3,\n                startArr:','startN: 0,\n                startArr:');
+m('S26','área Oeste: puerto con control no occidental permitido','(d != null && d !== "WEST") ||','false ||');
+m('S27','Gibraltar: no restringe','/Gibraltar|Only Western/i.test(o)\n            ? i === "WEST"','/Gibraltar|Only Western/i.test(o)\n            ? true');
+m('S28','Kattegat: basta con uno de Aalborg/Copenhague','n("3618") === i || (n("3719") === i && n("3918") === i)','n("3618") === i || (n("3719") === i || n("3918") === i)');
+m('S29','Suez: basta con Suez o Port Said','n("1133") === i && n("1233") === i','n("1133") === i || n("1233") === i');
+m('S30','restricción desconocida: libre','                : i === "WEST";\n        };','                : true;\n        };');
+// ---- interceptación
+m('I01','interceptación: bono aéreo también con nieve','t && r === "fair" && e === "WEST" && (s += 1)','t && r !== "mud" && e === "WEST" && (s += 1)');
+m('I02','interceptación: bono aéreo +2','t && r === "fair" && e === "WEST" && (s += 1)','t && r === "fair" && e === "WEST" && (s += 2)');
+m('I03','interceptación: coste = diferencia + 1','pays: Math.max(0, b),','pays: Math.max(0, b + 1),');
+m('I04','interceptación: se cuentan flotas no listas del bando Eje','y.filter((h) => h.ready).reduce','y.reduce');
+m('I05','interceptación: sin bono de Malta/Atlántico','s > 0 &&\n          n &&','s > 100 &&\n          n &&');
+// ---- Recruit / Mechanize / refuerzos
+m('R01','refuerzo: tope de apilamiento 7 en add','eo(e, s) < 6 &&\n            tl(e, l, s, n) &&','eo(e, s) < 7 &&\n            tl(e, l, s, n) &&');
+m('R02','refuerzo: tope de apilamiento 5 en add','eo(e, s) < 6 &&\n            tl(e, l, s, n) &&','eo(e, s) < 5 &&\n            tl(e, l, s, n) &&');
+m('R03','refuerzo: yugoslavos elegibles para añadir paso','tl(e, l, s, n) &&\n            ae(s).nation !== "YU",','tl(e, l, s, n),');
+m('R04','refuerzo: yugoslavos en la reserva de infantería','            sl(a) === "inf" &&\n            ae(a).nation !== "YU",','            sl(a) === "inf",');
+m('R05','refuerzo: entrada de YU permitida','if (r === "YU") return [];','if (false) return [];');
+m('R06','refuerzo: hex de entrada sin control','(t[i] === Ma(a.faction) && gn(e, a, i, 1) && s.push(i))','(gn(e, a, i, 1) && s.push(i))');
+m('R07','refuerzo: hex de entrada con 3 unidades','n.length < 2 && s <= 6;','n.length < 3 && s <= 6;');
+m('R08','refuerzo: hex de entrada hasta 7 pasos','n.length < 2 && s <= 6;','n.length < 2 && s <= 7;');
+m('R09','refuerzo: área de entrada sin control de facción','o.control === a.faction &&','true &&');
+m('R10','refuerzo: Oriente Medio como entrada','i !== "Middle East" &&','true &&');
+m('R11','refuerzo: tope 7 pasos en apply','if (eo(e, m) >= 6)','if (eo(e, m) >= 7)');
+m('R12','refuerzo: choque soviético hasta 2','s !== null && x > s)','s !== null && x > s + 1)');
+m('R13','refuerzo: obligación de menor aliada anulada','b && y < 1 && c.length','b && y < 0 && c.length');
+m('R14','refuerzo: Alemania cuenta como menor','(l !== "GE" &&\n            l !== "SU" &&','(l !== "SU" &&');
+m('R15','refuerzo: Vichy no cuenta como menor','||\n          (ae(e).faction === "OKW" && l === "FR_VICHY")','');
+m('R16','mecanizar: se puede voltear una unidad ya voltea','!j.typeBack ||\n            !Sn.has(j.typeBack) ||\n            m.back ||','!j.typeBack ||\n            !Sn.has(j.typeBack) ||');
+m('R17','mecanizar: voltear a un tipo no blindado','!j.typeBack ||\n            !Sn.has(j.typeBack) ||','!j.typeBack ||');
+m('R18','entrada: pasos superiores a maxSteps','v.steps > ae(m).maxSteps ||','false ||');
+m('R19','choque no cuenta en el límite soviético','ar(m) === "shock" && x++,','0,');
+m('R20','mecanizar: el voltear no exige suministro','!j.typeBack ||\n            !Sn.has(j.typeBack) ||\n            m.back ||\n            !(e.noSupplyRecheck || tl(e, l, m)) ||','!j.typeBack ||\n            !Sn.has(j.typeBack) ||\n            m.back ||\n            false ||');
+m('R21','añadir paso no exige suministro','!(e.noSupplyRecheck || tl(e, l, m))\n          )\n            throw new Error("no elegible','false\n          )\n            throw new Error("no elegible');
+m('R22','mecanizar: pasos del WEST 3','mechSteps: { OKW: 1, OKH: 2, SOV: 2, WEST: 2 }','mechSteps: { OKW: 1, OKH: 2, SOV: 2, WEST: 3 }');
+m('R23','recruit: 5 pasos','recruitSteps: 4,','recruitSteps: 5,');
+// ---- reserva blindada
+m('W01','WAR: tope 11','Math.min(10, e.war + s - t)','Math.min(11, e.war + s - t)');
+m('W02','WAR: suelo -1','Math.max(0, Math.min(10, e.war + s - t))','Math.max(-1, Math.min(10, e.war + s - t))');
+m('W03','WAR: se puede retirar más de lo que hay','t > e.war)','t > e.war + 1)');
+m('W04','WAR: aportar más pasos de los disponibles','s > r.n ||','s > r.n + 1 ||');
+m('W05','WAR: otras facciones usan la reserva','n !== "WEST" && (s || t)','false && (s || t)');
+// ---- Guardias
+m('G01','Guardias: sustituir también Guardias','              !/Gd/.test(s.name) &&\n              !!L.def(s).typeBack','              !!L.def(s).typeBack');
+m('G02','Guardias: sin exigir lado volteable','!!L.def(s).typeBack &&\n              yu(s, n) &&','yu(s, n) &&');
+m('G03','Guardias: sin igualar tipo','yu(s, n) &&\n              L.supplied(e, l, s)','L.supplied(e, l, s)');
+m('G04','Guardias: sin suministro','yu(s, n) &&\n              L.supplied(e, l, s)','yu(s, n) &&\n              true');
+m('G05','Guardias: admitir objetivo repetido','|| new Set(s).size !== s.length)',')');
+m('G06','Guardias: no exige máximo','if (r.pairs.length < n)','if (r.pairs.length < n - 1)');
+m('G07','Guardias: acepta objetivos fuera de opciones','if (!a.options[n.guard] || !a.options[n.guard].includes(n.target))','if (false)');
+m('G08','Guardias: no copia los pasos','(s.steps = t.steps),\n              (s.back = t.back)','(s.steps = 1),\n              (s.back = t.back)');
+m('G09','Guardias: no copia la cara','(s.back = t.back),\n              Xa','(s.back = false),\n              Xa');
+m('G10','Guardias: la sustituida no se retira','(t.removed = !0),\n              z(e, "guard_upgrade"','z(e, "guard_upgrade"');
+// ---- apilamiento/avance/M39
+m('A01','apilamiento: el Oriente Medio admite no occidentales','return le(r) !== "WEST"\n          ? !1','return false\n          ? !1');
+m('A02','apilamiento: 3 unidades','return t.length <= 2 &&','return t.length <= 3 &&');
+m('A03','apilamiento: 7 pasos','<= (i ? 4 : 6)','<= (i ? 4 : 7)');
+m('A04','apilamiento: playa simple 6','<= (i ? 4 : 6)','<= (i ? 6 : 6)');
+m('A05','avance al Oriente Medio por no occidental (redundante)','!(r.target === me().ME_HEX && V(o.faction) !== "WEST")','true');
+m('A06','avance: Eje avanza por hexside de playa','!(V(o.faction) === "AXIS" && (l.side(o.hex, r.target) || {}).beach) &&','');
+m('A07','avance: hasta 3 unidades','max: 2,\n            info: "El hex qued','max: 3,\n            info: "El hex qued');
+module.exports=M;
+if(require.main===module){const fs=require('fs');const s=fs.readFileSync(__dirname+'/engine_pretty.js','utf8');let bad=0;for(const x of M){const c=s.split(x.find).length-1;if(c!==1){bad++;console.log(x.id,'ocurrencias',c);}}console.log(M.length,'mutantes; anclas malas',bad);}

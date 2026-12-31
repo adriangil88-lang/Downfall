@@ -1,0 +1,9 @@
+- [x] harness copiado (lib/h61/players61 = arnés neutro de BI); b1: 24 partidas lanzadas en background (out/b1.log)
+- [x] geom.js, retreat.js (retirada/avance), combat.js (modelo propio con 41 cartas de combate/HQ), crt.js (leída de PAC 1.jpg), mon62.js (monitores), cardtest.js (estados forzados cartas), snap.js
+- Hallazgos de oráculo: S30 «primer ataque» = perf.left===3; A16 take mantiene efecto (mon.taken); air_rebase usa {area} para áreas.
+- Pendiente: A11/A12/A27/W15 flujo específico, E9/eventos, Recruit/Mechanize, flotas, ejemplos libro, mapa (imágenes), 20 partidas con monitores, >=50 mutantes, informes.
+- [x] fleet.js + monitor FLEET (movimiento flotas): 0 diferencias tras modelar fleetMoved/p2pStarted; OPEN-FLEET-IDEOLOGY (línea 456 RULESAUDIT: orden OKH mueve flotas OKW; ya registrada antes)
+- [x] a11test.js, a12test.js (A11 tirada/voltear; A12 retirada/avance/fin) 0 violaciones
+- [x] cardtest: 1.7k vistas previas forzadas 0 diferencias de cifras; OFFER: S13/S23 no ofrecidos si la condición no se cumple (S23 tiene efecto lateral de quitar y ganar paso) ; W15 en barro (airSuperiority 0)
+- b1 (24 partidas twin) en curso; b2 (24 con mon62) en cola
+- [x] audit62 completo (ver RULESAUDIT_audit62.md, NOVERIF62.md, parche/)

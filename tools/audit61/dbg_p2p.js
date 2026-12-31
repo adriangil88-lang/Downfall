@@ -1,0 +1,10 @@
+const {loadDF}=require('./lib');const {runGame}=require('./h61');const m61=require('./m61');const sup=require('./sup61');const mov=require('./mov61');const p2p=require('./p2p61');
+const DF=loadDF('./engine_pretty_base.js');const M=m61.build(DF);sup.make(M);mov.make(M);p2p.make(M);const {En}=DF;let done=false;
+runGame(DF,{scenario:'Overlord',seed:16001,mode:'normal',maxSteps:700,twin:false,monitors:[],onStep:(g,a,n,res)=>{
+ if(done)return;
+ if(g.pending&&g.pending.type==='redeploy'&&res.steps%2===0){const map=En.getMap();const o=DF.PM.options(g,map,g.pending);const bm0=M.beachMap(g);
+  for(const gr of (o.groups||[]).slice(0,6)){const ids=gr.ids;const u0=g.units[ids[0]];if(!u0.hex||u0.box||u0.hex==='1234'||bm0[u0.hex])continue;const F=g.perf.F;
+   if(g.perf.naval&&!ids.some(i=>/fort/.test(M.type(g.units[i])))){const steps=ids.reduce((t,i)=>t+g.units[i].steps,0);if(g.perf.p2p+steps<=6){const pe=new Set(DF.PM.p2pDestinations(g,map,ids).map(x=>x.to));const pm=new Set([...(M.p2pDests(g,ids,F)||[])].filter(h=>/^area:/.test(h)||M.stackLegal(g,ids,h,F)||h==='1234'));
+    for(const h of pm)if(!pe.has(h)){done=true;console.log('step',res.steps,'F',F,'ids',ids.map(i=>g.units[i].name+'@'+g.units[i].hex+' st'+g.units[i].steps),'p2pused',g.perf.p2p,'hex',h,'info',JSON.stringify(M.p2pWhy?M.p2pWhy(g,ids,F,h):null));
+      const mp=DF.PM.p2pDestinations(g,map,ids);console.log('myctl 2329',M.controlMap(g)['2329'],'2529',M.controlMap(g)['2529'],'cityControl',JSON.stringify([g.cityControl&&g.cityControl['2329'],g.cityControl&&g.cityControl['2529']]),'occ',Object.values(g.units).filter(u=>u.hex==='2329'||u.hex==='2529').map(u=>u.name+'@'+u.hex+u.faction));console.log('engine dests',mp.map(x=>x.to).join(','));console.log('mine',[...pm].join(','));
+      console.log('hex',h,JSON.stringify(En.getMap().hexes?En.getMap().hexes[h]:null).slice(0,300));console.log('fleets',JSON.stringify(Object.values(g.fleets||{}).map(f=>[f.name||f.id,f.area,f.faction,f.ready,f.state])).slice(0,800));return;}}}}}}});

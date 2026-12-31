@@ -1,0 +1,1 @@
+const {battery}=require('./battery63');const fs=require('fs');battery(require('path').resolve('engine_pretty.js')).then(o=>{const b={};for(const k in o)b[k]=o[k].sig;fs.writeFileSync('out/baseline_stage.json',JSON.stringify(b,null,1));console.log(JSON.stringify(b));});

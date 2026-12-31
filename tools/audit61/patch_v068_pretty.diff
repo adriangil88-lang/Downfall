@@ -1,0 +1,11 @@
+--- engine_pretty.js	2026-12-30 14:30:47.616648451 -0300
++++ engine_pretty_base.js	2026-12-30 15:29:33.705188559 -0300
+@@ -83137,7 +83137,7 @@
+             if (
+               f !== void 0 &&
+               u >= 0 &&
+-              ((t[f] = i), (e.cup[u] = o), e.flipped)
++              ((t[f] = null), (t[i] = i), (e.cup[u] = o), e.flipped)
+             ) {
+               let c = e.flipped,
+                 b = c[o],

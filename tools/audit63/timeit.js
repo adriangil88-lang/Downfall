@@ -1,0 +1,1 @@
+const {battery,COMP}=require('./battery63');(async()=>{for(const c of COMP){const t=Date.now();const o=await battery(require('path').resolve('engine_pretty.js'),[c[0]]);console.log(c[0],Date.now()-t,'ms',o[c[0]].sig.slice(0,60));}})();

@@ -1,0 +1,11 @@
+// audit63 — carga del bundle. Respeta ENGINE (var de entorno) y NUNCA cae a un motor por defecto distinto de v069.
+const fs=require('fs'),vm=require('vm');
+const DEFAULT='/home/claude/work/rel2/Downfall_digital/engine.js';
+function enginePath(p){return p||process.env.ENGINE||DEFAULT;}
+function loadSrc(s){
+ const ctx={console,setTimeout,clearTimeout};ctx.globalThis=ctx;vm.createContext(ctx);
+ const h=s.replace(/\.exports\s*=\s*\{\s*strengths:/,'.exports=globalThis.__IT={strengths:').replace(/\.exports\s*=\s*\{\s*navalStrength:/,'.exports=globalThis.__NAV={navalStrength:').replace(/\.exports\s*=\s*\{\s*OBJ:/,'.exports=globalThis.__VP={OBJ:').replace(/forcePoolInfantry:\s*(\w+),\s*apply:\s*(\w+)/,'forcePoolInfantry:$1,apply:globalThis.__REINF=$2');
+ vm.runInContext(h+'\n;globalThis.__DF=DF;',ctx);const D=ctx.__DF;D.__IT=ctx.__IT;D.__NAV=ctx.__NAV;D.__VP=ctx.__VP;D.__REINF=ctx.__REINF;D.__ctx=ctx;return D;}
+function loadDF(path){const p=enginePath(path);return loadSrc(fs.readFileSync(p,'utf8'));}
+function mkrng(seed){let a=seed>>>0;const f=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};f.int=n=>Math.floor(f()*n);f.pick=a=>a[Math.floor(f()*a.length)];return f;}
+module.exports={loadDF,loadSrc,mkrng,enginePath,DEFAULT};
