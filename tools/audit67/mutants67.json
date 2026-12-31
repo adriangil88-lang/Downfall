@@ -1,0 +1,807 @@
+[
+{
+"id": "T25",
+"desc": "retirada de partisano: cualquier país",
+"find": "l.hexes[s].country === n && !Object.values(e.partisans)",
+"repl": "!Object.values(e.partisans)",
+"rx": true,
+"probe": "pret",
+"count": 1,
+"extra": []
+},
+{
+"id": "T26",
+"desc": "retirada de partisano: hex con partisano permitido",
+"find": "!Object.values(e.partisans).some((t) => t.hex === s) &&",
+"repl": "true &&",
+"rx": true,
+"probe": "pret",
+"count": 1,
+"extra": []
+},
+{
+"id": "P01",
+"desc": "retirada de partisano: sólo otro país",
+"find": "l.hexes[s].country === n &&",
+"repl": "l.hexes[s].country !== n &&",
+"rx": true,
+"probe": "pret",
+"count": 1,
+"extra": []
+},
+{
+"id": "P02",
+"desc": "retirada de partisano: unidades Eje en destino permitidas",
+"find": "!ja(e).some((t) => t.hex === s && V(t.faction) === \"AXIS\")",
+"repl": "true",
+"rx": true,
+"probe": "pret",
+"count": 1,
+"extra": []
+},
+{
+"id": "P03",
+"desc": "retirada de partisano: cualquier unidad (también propia) bloquea",
+"find": "!ja(e).some((t) => t.hex === s && V(t.faction) === \"AXIS\")",
+"repl": "!ja(e).some((t) => t.hex === s)",
+"rx": true,
+"probe": "pret",
+"count": 1,
+"extra": []
+},
+{
+"id": "P04",
+"desc": "retirada de partisano: puede quedarse en su hex",
+"find": "return l .walk(r.hex)",
+"repl": "return [r.hex].concat(l.walk(r.hex))",
+"rx": true,
+"probe": "pret",
+"count": 1,
+"extra": []
+},
+{
+"id": "P04b",
+"desc": "retirada de partisano: puede quedarse en su hex Y hex con partisano permitido",
+"find": "return l .walk(r.hex)",
+"repl": "return [r.hex].concat(l.walk(r.hex))",
+"rx": true,
+"probe": "pret",
+"count": 1,
+"extra": [
+[
+"!Object.values(e.partisans).some((t) => t.hex === s) &&",
+"true &&"
+]
+]
+},
+{
+"id": "P05",
+"desc": "retirada de partisano: sólo los del hex objetivo -> todos",
+"find": ".filter((c) => e.partisans[c] && e.partisans[c].hex === a.target)",
+"repl": ".filter((c) => e.partisans[c])",
+"rx": true,
+"probe": "pret",
+"count": 1,
+"extra": []
+},
+{
+"id": "P06",
+"desc": "retirada de partisano: apilados no retroceden",
+"find": "a.stackedPartisans .concat(a.defPartisans) .filter((c)",
+"repl": "a.defPartisans .filter((c)",
+"rx": true,
+"probe": "pret",
+"count": 1,
+"extra": []
+},
+{
+"id": "P07",
+"desc": "partisanMoves: destino no validado",
+"find": "!po[t] || !po[t].includes(String(i))",
+"repl": "false",
+"rx": true,
+"probe": "pret",
+"count": 1,
+"extra": []
+},
+{
+"id": "P08",
+"desc": "partisanMoves: omisión no se exige",
+"find": "if (po[t].length && !(a.partisanMoves || {})[t])",
+"repl": "if (false)",
+"rx": true,
+"probe": "pret",
+"count": 1,
+"extra": []
+},
+{
+"id": "P09",
+"desc": "partisanMoves: se exige destino aunque no haya opciones",
+"find": "if (po[t].length && !(a.partisanMoves || {})[t])",
+"repl": "if (!(a.partisanMoves || {})[t])",
+"rx": true,
+"probe": "pret",
+"count": 1,
+"extra": []
+},
+{
+"id": "P10",
+"desc": "retirada de partisano: sin partisanOptions (vacío)",
+"find": "for (let c of o) f[c] = Ht(e, l, c);",
+"repl": "for (let c of o) f[c] = [];",
+"rx": true,
+"probe": "pret",
+"count": 1,
+"extra": []
+},
+{
+"id": "V05",
+"desc": "avance: el hex vacío exige sólo sin unidades (ignora partisanos)",
+"find": "!Hl(e, r.target).length && !gt(e, r.target).filter((o) => !o.removed).length",
+"repl": "!Hl(e, r.target).length",
+"rx": true,
+"probe": "prav",
+"count": 1,
+"extra": []
+},
+{
+"id": "V06",
+"desc": "avance: opciones sin comprobar apilamiento individual",
+"find": "Qa.stackOk(e, [o.id], r.target, r.F) && !(r.target === me().ME_HEX",
+"repl": "!(r.target === me().ME_HEX",
+"rx": true,
+"probe": "prav",
+"count": 1,
+"extra": []
+},
+{
+"id": "W01",
+"desc": "avance: ofrecido aunque queden unidades",
+"find": "!Hl(e, r.target).length && !gt(e, r.target)",
+"repl": "true && !gt(e, r.target)",
+"rx": true,
+"probe": "prav",
+"count": 1,
+"extra": []
+},
+{
+"id": "W02",
+"desc": "avance: ofrecido aunque queden partisanos",
+"find": "&& !gt(e, r.target).filter((o) => !o.removed).length",
+"repl": "",
+"rx": true,
+"probe": "prav",
+"count": 1,
+"extra": []
+},
+{
+"id": "W03",
+"desc": "avance: máximo 1 unidad",
+"find": "if (s.length > 2) throw",
+"repl": "if (s.length > 1) throw",
+"rx": true,
+"probe": "prav",
+"count": 1,
+"extra": []
+},
+{
+"id": "W04",
+"desc": "avance: sin avance si el hex quedó vacío (s falso)",
+"find": "if (s && i.length) {",
+"repl": "if (false) {",
+"rx": true,
+"probe": "prav",
+"count": 1,
+"extra": []
+},
+{
+"id": "W05",
+"desc": "avance: unidades de otra facción pueden avanzar (t = todas)",
+"find": "t = Qe(e, [r.primary, ...r.flankers]);",
+"repl": "t = Qe(e, [r.primary]);",
+"rx": true,
+"probe": "prav",
+"count": 1,
+"extra": []
+},
+{
+"id": "V07",
+"desc": "avance: ME permitido a no occidentales",
+"find": "&& !(r.target === me().ME_HEX && V(o.faction) !== \"WEST\")",
+"repl": "",
+"rx": true,
+"probe": "me",
+"count": 1,
+"extra": []
+},
+{
+"id": "M01",
+"desc": "avance a ME: prohibido a todos",
+"find": "!(r.target === me().ME_HEX && V(o.faction) !== \"WEST\")",
+"repl": "!(r.target === me().ME_HEX)",
+"rx": true,
+"probe": "me",
+"count": 1,
+"extra": []
+},
+{
+"id": "M02",
+"desc": "avance a ME: prohibido al Eje pero no al soviético",
+"find": "V(o.faction) !== \"WEST\")",
+"repl": "V(o.faction) === \"AXIS\")",
+"rx": true,
+"probe": "me",
+"count": 1,
+"extra": []
+},
+{
+"id": "M03",
+"desc": "avance a ME: hex distinto",
+"find": "r.target === me().ME_HEX && V(o.faction) !== \"WEST\"",
+"repl": "false",
+"rx": true,
+"probe": "me",
+"count": 1,
+"extra": []
+},
+{
+"id": "V08",
+"desc": "avance: el Eje cruza playa",
+"find": "!(V(o.faction) !== \"WEST\" && (l.side(o.hex, r.target) || {}).beach) &&",
+"repl": "",
+"rx": true,
+"probe": "beach",
+"count": 1,
+"extra": []
+},
+{
+"id": "B01",
+"desc": "avance: playa bloquea también a Occidente",
+"find": "!(V(o.faction) !== \"WEST\" && (l.side(o.hex, r.target) || {}).beach) &&",
+"repl": "!((l.side(o.hex, r.target) || {}).beach) &&",
+"rx": true,
+"probe": "beach",
+"count": 1,
+"extra": []
+},
+{
+"id": "B02",
+"desc": "avance: río bloquea en vez de playa",
+"find": "V(o.faction) !== \"WEST\" && (l.side(o.hex, r.target) || {}).beach",
+"repl": "V(o.faction) !== \"WEST\" && (l.side(o.hex, r.target) || {}).river",
+"rx": true,
+"probe": "beach",
+"count": 1,
+"extra": []
+},
+{
+"id": "B03",
+"desc": "avance: playa sólo bloquea al Eje (revierte P7)",
+"find": "!(V(o.faction) !== \"WEST\" && (l.side(o.hex, r.target) || {}).beach) &&",
+"repl": "!(V(o.faction) === \"AXIS\" && (l.side(o.hex, r.target) || {}).beach) &&",
+"rx": true,
+"probe": "beach",
+"count": 1,
+"extra": []
+},
+{
+"id": "B04",
+"desc": "avance: playa bloquea sólo a OKW",
+"find": "!(V(o.faction) !== \"WEST\" && (l.side(o.hex, r.target) || {}).beach) &&",
+"repl": "!(o.faction === \"OKW\" && (l.side(o.hex, r.target) || {}).beach) &&",
+"rx": true,
+"probe": "beach",
+"count": 1,
+"extra": []
+},
+{
+"id": "V07b",
+"desc": "ME: sin cláusula de avance NI regla de apilamiento en ME",
+"find": "&& !(r.target === me().ME_HEX && V(o.faction) !== \"WEST\")",
+"repl": "",
+"rx": true,
+"probe": "me",
+"count": 1,
+"extra": [
+[
+"return le(r) !== \"WEST\" ? !1 :",
+"return "
+]
+]
+},
+{
+"id": "W01b",
+"desc": "avance: ofrecido con unidad defensora viva (sin comprobar apilamiento ni hex vacío)",
+"find": "!Hl(e, r.target).length && !gt(e, r.target)",
+"repl": "true && !gt(e, r.target)",
+"rx": true,
+"probe": "prav",
+"count": 1,
+"extra": [
+[
+"Qa.stackOk(e, [o.id], r.target, r.F) && !(r.target === me().ME_HEX",
+"!(r.target === me().ME_HEX"
+]
+]
+},
+{
+"id": "R01",
+"desc": "sit: cancelación W2 no se marca",
+"find": "if ((i.cancel && (t.cancelled = !0), !i.take && o))",
+"repl": "if ((!i.take && o))",
+"rx": true,
+"probe": "react",
+"count": 1,
+"extra": []
+},
+{
+"id": "R02",
+"desc": "sit: W2 cancela y la cadena termina (A16 no se ofrece)",
+"find": "!i.take && o))",
+"repl": "!i.take && o && !i.cancel))",
+"rx": true,
+"probe": "react",
+"count": 1,
+"extra": []
+},
+{
+"id": "R03",
+"desc": "sit: cancelada+recogida aún se juega",
+"find": "t.cancelled ? (M(e, \"card_cancelled\", { card: t.card }), R(e, l, null))",
+"repl": "false ? (M(e, \"card_cancelled\", { card: t.card }), R(e, l, null))",
+"rx": true,
+"probe": "react",
+"count": 1,
+"extra": []
+},
+{
+"id": "R04",
+"desc": "sit: cancelada sin recoger aún se juega",
+"find": "return t.cancelled ? (ln.discard(e, t.F, t.card),",
+"repl": "return false ? (ln.discard(e, t.F, t.card),",
+"rx": true,
+"probe": "react",
+"count": 1,
+"extra": []
+},
+{
+"id": "R05",
+"desc": "libre: cancelación no se marca",
+"find": "i.cancel && (t.cancelled = !0);",
+"repl": "",
+"rx": true,
+"probe": "react",
+"count": 1,
+"extra": []
+},
+{
+"id": "R06",
+"desc": "libre: tras recoger no se pregunta a otro poseedor (offer siempre)",
+"find": "let rr = i.take ? null : s.offer(e, t.F, t.card, n.asked);",
+"repl": "let rr = null;",
+"rx": true,
+"probe": "react",
+"count": 1,
+"extra": []
+},
+{
+"id": "R07",
+"desc": "libre: cancelada aún se juega",
+"find": "if (t.cancelled) { he(e, \"card_cancelled\", { card: t.card }); break; }",
+"repl": "if (false) { break; }",
+"rx": true,
+"probe": "react",
+"count": 1,
+"extra": []
+},
+{
+"id": "R08",
+"desc": "combate: cancelación no se marca",
+"find": "t.cancel && (i.cancelled = !0),",
+"repl": "",
+"rx": true,
+"probe": "react",
+"count": 1,
+"extra": []
+},
+{
+"id": "R09",
+"desc": "combate: recogida no se guarda",
+"find": "t.take && (i.take = t.take),",
+"repl": "",
+"rx": true,
+"probe": "react",
+"count": 1,
+"extra": []
+},
+{
+"id": "R10",
+"desc": "combate: canceladas aún se aplican",
+"find": "t = a.rxDone.filter((u) => !u.cancelled).map((u) => u.play)",
+"repl": "t = a.rxDone.map((u) => u.play)",
+"rx": true,
+"probe": "react",
+"count": 1,
+"extra": []
+},
+{
+"id": "E01",
+"desc": "W2: se ofrece también si juega OKH",
+"find": "(l === \"OKW\" && (e.hands.WEST || []).includes(\"W2\")",
+"repl": "(true && (e.hands.WEST || []).includes(\"W2\")",
+"rx": true,
+"probe": "react",
+"count": 1,
+"extra": []
+},
+{
+"id": "E02",
+"desc": "A16: mismo jugador también ofrecido",
+"find": "n !== l && ut(n) !== ut(l) &&",
+"repl": "n !== l &&",
+"rx": true,
+"probe": "react",
+"count": 1,
+"extra": []
+},
+{
+"id": "E03",
+"desc": "A16: se ofrece al propio jugador de la carta",
+"find": "n !== l && ut(n) !== ut(l) &&",
+"repl": "ut(n) !== ut(l) &&",
+"rx": true,
+"probe": "react",
+"count": 1,
+"extra": []
+},
+{
+"id": "E04",
+"desc": "W2: se ofrece contra cartas no del Eje",
+"find": "ft(a) && r.push({ faction: \"WEST\", card: \"W2\" })",
+"repl": "r.push({ faction: \"WEST\", card: \"W2\" })",
+"rx": true,
+"probe": "react",
+"count": 1,
+"extra": []
+},
+{
+"id": "E05",
+"desc": "A16: partisano en el hex de combate elegible",
+"find": ".filter(([a, r]) => r.hex && String(r.hex) !== String(l))",
+"repl": ".filter(([a, r]) => r.hex)",
+"rx": true,
+"probe": "react",
+"count": 1,
+"extra": []
+},
+{
+"id": "E06",
+"desc": "A16: sólo partisanos enemigos... (sin filtrar hex nulo)",
+"find": ".filter(([a, r]) => r.hex && String(r.hex) !== String(l))",
+"repl": ".filter(([a, r]) => String(r.hex) !== String(l))",
+"rx": true,
+"probe": "react",
+"count": 1,
+"extra": []
+},
+{
+"id": "Y01",
+"desc": "S18: fortaleza no cuenta como unidad de combate soviética",
+"find": "o.hex && !o.removed && o.faction === \"SOV\") .map((o) => o.hex)",
+"repl": "o.hex && !o.removed && o.faction === \"SOV\" && ca.curType(o) !== \"fortress\") .map((o) => o.hex)",
+"rx": true,
+"probe": "s18",
+"count": 1,
+"extra": []
+},
+{
+"id": "Y02",
+"desc": "S18: distancia 3",
+"find": "a.dist(l, p, u) <= 2",
+"repl": "a.dist(l, p, u) <= 3",
+"rx": true,
+"probe": "s18",
+"count": 1,
+"extra": []
+},
+{
+"id": "Y03",
+"desc": "S18: distancia 1",
+"find": "a.dist(l, p, u) <= 2",
+"repl": "a.dist(l, p, u) <= 1",
+"rx": true,
+"probe": "s18",
+"count": 1,
+"extra": []
+},
+{
+"id": "Y04",
+"desc": "S18: sólo Croacia",
+"find": "/Croatia|Serbia/",
+"repl": "/Croatia/",
+"rx": true,
+"probe": "s18",
+"count": 1,
+"extra": []
+},
+{
+"id": "Y05",
+"desc": "S18: Bosnia también",
+"find": "/Croatia|Serbia/",
+"repl": "/Croatia|Serbia|Bosnia/",
+"rx": true,
+"probe": "s18",
+"count": 1,
+"extra": []
+},
+{
+"id": "Y06",
+"desc": "S18: hex con unidad Eje permitido",
+"find": "t.includes(u) ? !1",
+"repl": "false ? !1",
+"rx": true,
+"probe": "s18",
+"count": 1,
+"extra": []
+},
+{
+"id": "Y07",
+"desc": "S18: hex con partisano sin ser soviético",
+"find": "pp.some((x) => x.faction === \"SOV\")",
+"repl": "true",
+"rx": true,
+"probe": "s18",
+"count": 1,
+"extra": []
+},
+{
+"id": "Y08",
+"desc": "S18: hex vacío ignora ZOC",
+"find": "!l.hexInZoc(u, t) && r.stackOk",
+"repl": "r.stackOk",
+"rx": true,
+"probe": "s18",
+"count": 1,
+"extra": []
+},
+{
+"id": "Y09",
+"desc": "S18: hex amigo sin apilamiento",
+"find": "? r.stackOk(e, [o.id], u, o.faction) : (() =>",
+"repl": "? true : (() =>",
+"rx": true,
+"probe": "s18",
+"count": 1,
+"extra": []
+},
+{
+"id": "Y10",
+"desc": "S18: +1 paso aun al máximo",
+"find": "f.steps < ca.def(f).maxSteps",
+"repl": "f.steps <= ca.def(f).maxSteps",
+"rx": true,
+"probe": "s18",
+"count": 1,
+"extra": []
+},
+{
+"id": "Y11",
+"desc": "S18: añadir paso a unidad no desplegada",
+"find": "s.filter((f) => f.hex && f.steps < ca.def(f).maxSteps)",
+"repl": "s.filter((f) => f.steps < ca.def(f).maxSteps)",
+"rx": true,
+"probe": "s18",
+"count": 1,
+"extra": []
+},
+{
+"id": "Y12",
+"desc": "S18: hex no tierra permitido",
+"find": "return c.kind !== \"land\" || !/Croatia|Serbia/",
+"repl": "return false || !/Croatia|Serbia/",
+"rx": true,
+"probe": "s18",
+"count": 1,
+"extra": []
+},
+{
+"id": "Y13",
+"desc": "S18: zona 2 ignora estar vacío (sólo partisano friendly)",
+"find": "pp.length ? pp.some",
+"repl": "false ? pp.some",
+"rx": true,
+"probe": "s18",
+"count": 1,
+"extra": []
+},
+{
+"id": "L01",
+"desc": "Vlasov: sin bandera alemana",
+"find": "String(h) === \"3528\" || d === \"GE\"))",
+"repl": "String(h) === \"3528\"))",
+"rx": true,
+"probe": "vl",
+"count": 1,
+"extra": []
+},
+{
+"id": "L02",
+"desc": "Vlasov: sólo Kiev (sin Minsk)",
+"find": "String(h) === \"3230\" || String(h) === \"3528\" || d === \"GE\"",
+"repl": "String(h) === \"3230\" || d === \"GE\"",
+"rx": true,
+"probe": "vl",
+"count": 1,
+"extra": []
+},
+{
+"id": "L03",
+"desc": "Vlasov: entrada sin hexes GE",
+"find": "o.flag === \"GE\" && t[i] === Ma(a.faction)",
+"repl": "o.flag === \"GE\" && false && t[i] === Ma(a.faction)",
+"rx": true,
+"probe": "vl",
+"count": 1,
+"extra": []
+},
+{
+"id": "L04",
+"desc": "Vlasov: entrada sólo Kiev",
+"find": "for (let i of [\"3230\", \"3528\"]) t[i]",
+"repl": "for (let i of [\"3230\"]) t[i]",
+"rx": true,
+"probe": "vl",
+"count": 1,
+"extra": []
+},
+{
+"id": "H01",
+"desc": "S13: no jugable fuera de condición (null)",
+"find": ": l.role === \"att\" && gi(l.hex) >= 37 ? { p: 0, d: 1 } : { p: 0, d: 0 }",
+"repl": ": l.role === \"att\" && gi(l.hex) >= 37 ? { p: 0, d: 1 } : null",
+"rx": true,
+"probe": "cards",
+"count": 1,
+"extra": []
+},
+{
+"id": "H02",
+"desc": "S23: no jugable fuera de condición (null)",
+"find": "l.role === \"att\" && gi(l.hex) <= 29 ? { p: 1, d: 1 } : { p: 0, d: 0 }",
+"repl": "l.role === \"att\" && gi(l.hex) <= 29 ? { p: 1, d: 1 } : null",
+"rx": true,
+"probe": "cards",
+"count": 1,
+"extra": []
+},
+{
+"id": "H03",
+"desc": "S13: umbral fila 36",
+"find": "gi(l.hex) >= 37",
+"repl": "gi(l.hex) >= 36",
+"rx": true,
+"probe": "cards",
+"count": 1,
+"extra": []
+},
+{
+"id": "H04",
+"desc": "S23: umbral fila 30",
+"find": "gi(l.hex) <= 29",
+"repl": "gi(l.hex) <= 30",
+"rx": true,
+"probe": "cards",
+"count": 1,
+"extra": []
+},
+{
+"id": "H05",
+"desc": "S13: defensa +2",
+"find": "S13: () => l.role === \"def\" ? { p: 1, d: 1 }",
+"repl": "S13: () => l.role === \"def\" ? { p: 2, d: 1 }",
+"rx": true,
+"probe": "cards",
+"count": 1,
+"extra": []
+},
+{
+"id": "F01",
+"desc": "Fate A1 sólo Soviético (vs)",
+"find": "var vs = { A1: [\"SOV\", \"WEST\"]",
+"repl": "var vs = { A1: [\"SOV\"]",
+"rx": true,
+"probe": "fate",
+"count": 1,
+"extra": []
+},
+{
+"id": "F02",
+"desc": "Fate S1 cubre OKW (xt)",
+"find": "var xt = { A1: [\"SOV\", \"WEST\"], S1: [\"SOV\", \"OKH\"]",
+"repl": "var xt = { A1: [\"SOV\", \"WEST\"], S1: [\"SOV\", \"OKW\"]",
+"rx": true,
+"probe": "fate",
+"count": 1,
+"extra": []
+},
+{
+"id": "F03",
+"desc": "Fate W1 sólo Occidental (xt)",
+"find": "var xt = { A1: [\"SOV\", \"WEST\"], S1: [\"SOV\", \"OKH\"], W1: [\"WEST\", \"OKW\"] }",
+"repl": "var xt = { A1: [\"SOV\", \"WEST\"], S1: [\"SOV\", \"OKH\"], W1: [\"WEST\"] }",
+"rx": true,
+"probe": "fate",
+"count": 1,
+"extra": []
+},
+{
+"id": "F04",
+"desc": "Fate A1 sólo Occidental (xt)",
+"find": "var xt = { A1: [\"SOV\", \"WEST\"]",
+"repl": "var xt = { A1: [\"WEST\"]",
+"rx": true,
+"probe": "fate",
+"count": 1,
+"extra": []
+},
+{
+"id": "N1820",
+"desc": "estrecho 1820|1821 no es estrecho",
+"find": "a: \"1820\", b: \"1821\", river: !1, strait: !0",
+"repl": "a: \"1820\", b: \"1821\", river: !1,  strait: !1",
+"rx": true,
+"probe": "strait",
+"count": 1,
+"extra": []
+},
+{
+"id": "N2216",
+"desc": "estrecho 2216|2316 no es estrecho",
+"find": "a: \"2216\", b: \"2316\", river: !1, strait: !0",
+"repl": "a: \"2216\", b: \"2316\", river: !1,  strait: !1",
+"rx": true,
+"probe": "strait",
+"count": 1,
+"extra": []
+},
+{
+"id": "N2734",
+"desc": "estrecho 2734|2735 no es estrecho",
+"find": "a: \"2734\", b: \"2735\", river: !1, strait: !0",
+"repl": "a: \"2734\", b: \"2735\", river: !1,  strait: !1",
+"rx": true,
+"probe": "strait",
+"count": 1,
+"extra": []
+},
+{
+"id": "N3515",
+"desc": "estrecho 3515|3516 no es estrecho",
+"find": "a: \"3515\", b: \"3516\", river: !1, strait: !0",
+"repl": "a: \"3515\", b: \"3516\", river: !1,  strait: !1",
+"rx": true,
+"probe": "strait",
+"count": 1,
+"extra": []
+},
+{
+"id": "N3718",
+"desc": "estrecho 3718|3719 no es estrecho",
+"find": "a: \"3718\", b: \"3719\", river: !1, strait: !0",
+"repl": "a: \"3718\", b: \"3719\", river: !1,  strait: !1",
+"rx": true,
+"probe": "strait",
+"count": 1,
+"extra": []
+},
+{
+"id": "N3918",
+"desc": "estrecho 3918|4018 no es estrecho",
+"find": "a: \"3918\", b: \"4018\", river: !1, strait: !0",
+"repl": "a: \"3918\", b: \"4018\", river: !1,  strait: !1",
+"rx": true,
+"probe": "strait",
+"count": 1,
+"extra": []
+}
+]
