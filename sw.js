@@ -1,5 +1,5 @@
 // Service worker con versión: se incrementa V en CADA subida al repositorio.
-const V='downfall-v072';
+const V='downfall-v073';
 const CORE=['./','index.html','style.css','app.js','engine.js','manifest.json','rules.txt','ai_weights.json','assets.json','icon-192.png','icon-512.png','apple-touch-icon.png','map/l0.jpg','img/Soviet 1Tk.png','img/OKH 1Pz.png','img/OKW 5Pz.png','img/West BR 8.png'];
 self.addEventListener('install',e=>{self.skipWaiting();
   // instalación atómica del núcleo: si falla un fichero, no se activa a medias

@@ -1,0 +1,992 @@
+[
+{
+"id": "K01",
+"desc": "A2: ya no exige unidad alemana",
+"find": "te(l) === \"GE\" && Ai(l.faction) === \"AXIS\"",
+"repl": "Ai(l.faction) === \"AXIS\"",
+"rx": true,
+"probes": {
+"cards": "A2"
+},
+"count": 1
+},
+{
+"id": "K02",
+"desc": "A3: se ofrece sólo sin unidades",
+"find": "A3: (e) => (e.units.length ?",
+"repl": "A3: (e) => (!e.units.length ?",
+"rx": true,
+"probes": {
+"cards": "A3"
+},
+"count": 1
+},
+{
+"id": "K03",
+"desc": "A7: sólo menores no alemanes sin fortalezas",
+"find": "te(l) !== \"GE\" || dn.curType(l) === \"fortress\"",
+"repl": "te(l) !== \"GE\"",
+"rx": true,
+"probes": {
+"cards": "A7"
+},
+"count": 1
+},
+{
+"id": "K04",
+"desc": "A8: también atacando",
+"find": "e.role === \"def\" && [\"hills\", \"forest\", \"mountains\", \"swamp\"].includes( e.map.hexes[e.hex].terrain, ) && e.units.length ? { negateArmored",
+"repl": "[\"hills\", \"forest\", \"mountains\", \"swamp\"].includes( e.map.hexes[e.hex].terrain, ) && e.units.length ? { negateArmored",
+"rx": true,
+"probes": {
+"cards": "A8"
+},
+"count": 1
+},
+{
+"id": "K05",
+"desc": "A9: +1 en vez de +2",
+"find": "A9: (e) => e.role === \"att\" && U(e, (l) => te(l) === \"GE\") ? { drm: 2 }",
+"repl": "A9: (e) => e.role === \"att\" && U(e, (l) => te(l) === \"GE\") ? { drm: 1 }",
+"rx": true,
+"probes": {
+"cards": "A9"
+},
+"count": 1
+},
+{
+"id": "K06",
+"desc": "A11: cualquier unidad alemana (no sólo blindada)",
+"find": "te(l) === \"GE\" && cn(l)) ? { roll: \"heavy_tanks\"",
+"repl": "te(l) === \"GE\") ? { roll: \"heavy_tanks\"",
+"rx": true,
+"probes": {
+"cards": "A11"
+},
+"count": 1
+},
+{
+"id": "K07",
+"desc": "A12: sin ruta de retirada válida no exigida",
+"find": "e.role === \"def\" && U(e, (l) => te(l) === \"GE\") && e.retreatPossible",
+"repl": "e.role === \"def\" && U(e, (l) => te(l) === \"GE\")",
+"rx": true,
+"probes": {
+"cards": "A12"
+},
+"count": 1
+},
+{
+"id": "K08",
+"desc": "A27: jets cuando NO hay aire enemigo",
+"find": "A27: (e) => (e.enemyAirInRange ? { jets: !0 }",
+"repl": "A27: (e) => (!e.enemyAirInRange ? { jets: !0 }",
+"rx": true,
+"probes": {
+"cards": "A27"
+},
+"count": 1
+},
+{
+"id": "K09",
+"desc": "S2: +1",
+"find": "S2: (e) => e.role === \"att\" && U(e, (l) => l.faction === \"SOV\") ? { drm: 2 }",
+"repl": "S2: (e) => e.role === \"att\" && U(e, (l) => l.faction === \"SOV\") ? { drm: 1 }",
+"rx": true,
+"probes": {
+"cards": "S2"
+},
+"count": 1
+},
+{
+"id": "K10",
+"desc": "S5: +1",
+"find": "S5: (e) => U(e, (l) => l.faction === \"SOV\") && un(e) ? { drm: 2 }",
+"repl": "S5: (e) => U(e, (l) => l.faction === \"SOV\") && un(e) ? { drm: 1 }",
+"rx": true,
+"probes": {
+"cards": "S5"
+},
+"count": 1
+},
+{
+"id": "K11",
+"desc": "S6: sin exigir partisanos en el país",
+"find": "S6: (e) => U(e, (l) => l.faction === \"SOV\") && un(e) ? { drm: 2 }",
+"repl": "S6: (e) => U(e, (l) => l.faction === \"SOV\") ? { drm: 2 }",
+"rx": true,
+"probes": {
+"cards": "S6"
+},
+"count": 1
+},
+{
+"id": "K12",
+"desc": "S7: DRM fijo 2",
+"find": "S7: (e) => U(e, (l) => l.faction === \"SOV\") ? { drm: Me(e), byWx: !0 }",
+"repl": "S7: (e) => U(e, (l) => l.faction === \"SOV\") ? { drm: 2, byWx: !0 }",
+"rx": true,
+"probes": {
+"cards": "S7"
+},
+"count": 1
+},
+{
+"id": "K13",
+"desc": "S8: sin efecto",
+"find": "S8: (e) => U(e, (l) => l.faction === \"SOV\") ? { drm: Me(e), byWx: !0 }",
+"repl": "S8: (e) => U(e, (l) => l.faction === \"SOV\") ? { drm: 0, byWx: !0 }",
+"rx": true,
+"probes": {
+"cards": "S8"
+},
+"count": 1
+},
+{
+"id": "K14",
+"desc": "S9: DRM 0 (carta tercera copia)",
+"find": "S9: (e) => U(e, (l) => l.faction === \"SOV\") ? { drm: Me(e), byWx: !0 }",
+"repl": "S9: (e) => U(e, (l) => l.faction === \"SOV\") ? { drm: 0, byWx: !0 }",
+"rx": true,
+"probes": {
+"cards": "S9"
+},
+"count": 1
+},
+{
+"id": "K15",
+"desc": "S11: también defendiendo",
+"find": "S11: (e) => e.role === \"att\" && U(e, (l) => l.faction === \"SOV\") &&",
+"repl": "S11: (e) => U(e, (l) => l.faction === \"SOV\") &&",
+"rx": true,
+"probes": {
+"cards": "S11"
+},
+"count": 1
+},
+{
+"id": "K16",
+"desc": "S12: invierte atacante/defensor",
+"find": "weatherOverride: e.role === \"att\" ? \"fair\" : \"mud\"",
+"repl": "weatherOverride: e.role === \"att\" ? \"mud\" : \"fair\"",
+"rx": true,
+"probes": {
+"cards": "S12"
+},
+"count": 1
+},
+{
+"id": "K17",
+"desc": "S27: +3",
+"find": "S27: (e) => e.role === \"att\" && U(e, (l) => l.faction === \"SOV\") ? { drm: 2 }",
+"repl": "S27: (e) => e.role === \"att\" && U(e, (l) => l.faction === \"SOV\") ? { drm: 3 }",
+"rx": true,
+"probes": {
+"cards": "S27"
+},
+"count": 1
+},
+{
+"id": "K18",
+"desc": "S28: sólo defendiendo",
+"find": "S28: (e) => e.role === \"att\" &&",
+"repl": "S28: (e) => e.role === \"def\" &&",
+"rx": true,
+"probes": {
+"cards": "S28"
+},
+"count": 1
+},
+{
+"id": "K19",
+"desc": "W4: DRM fijo 1",
+"find": "W4: (e) => U(e, (l) => l.faction === \"WEST\") ? { drm: Me(e), byWx: !0 }",
+"repl": "W4: (e) => U(e, (l) => l.faction === \"WEST\") ? { drm: 1, byWx: !0 }",
+"rx": true,
+"probes": {
+"cards": "W4"
+},
+"count": 1
+},
+{
+"id": "K20",
+"desc": "W5: sin franceses",
+"find": "U(e, (l) => te(l) === \"US\" || te(l) === \"FR\") ? { drm: Me(e), byWx: !0 }",
+"repl": "U(e, (l) => te(l) === \"US\") ? { drm: Me(e), byWx: !0 }",
+"rx": true,
+"probes": {
+"cards": "W5"
+},
+"count": 1
+},
+{
+"id": "K21",
+"desc": "W6: sin neozelandeses",
+"find": "[\"UK\", \"CA\", \"NZ\"].includes(te(l))",
+"repl": "[\"UK\", \"CA\"].includes(te(l))",
+"rx": true,
+"probes": {
+"cards": "W6"
+},
+"count": 1
+},
+{
+"id": "K22",
+"desc": "W7: +1",
+"find": "W7: (e) => U(e, (l) => l.faction === \"WEST\") && un(e) ? { drm: 2 }",
+"repl": "W7: (e) => U(e, (l) => l.faction === \"WEST\") && un(e) ? { drm: 1 }",
+"rx": true,
+"probes": {
+"cards": "W7"
+},
+"count": 1
+},
+{
+"id": "K23",
+"desc": "W9: +2",
+"find": "W9: (e) => (U(e, (l) => l.faction === \"WEST\") ? { drm: 1 }",
+"repl": "W9: (e) => (U(e, (l) => l.faction === \"WEST\") ? { drm: 2 }",
+"rx": true,
+"probes": {
+"cards": "W9"
+},
+"count": 1
+},
+{
+"id": "K24",
+"desc": "W15: cualquier bando",
+"find": "e.airSup === 0 && e.faction === \"WEST\"",
+"repl": "e.airSup === 0",
+"rx": true,
+"probes": {
+"cards": "W15"
+},
+"count": 1
+},
+{
+"id": "K25",
+"desc": "W16: +2",
+"find": "W16: (e) => (U(e, (l) => l.faction === \"WEST\") ? { drm: 1 }",
+"repl": "W16: (e) => (U(e, (l) => l.faction === \"WEST\") ? { drm: 2 }",
+"rx": true,
+"probes": {
+"cards": "W16"
+},
+"count": 1
+},
+{
+"id": "K26",
+"desc": "W17: cualquier unidad americana",
+"find": "e.role === \"att\" && U(e, (l) => te(l) === \"US\" && cn(l)) ? { drm: Me(e), byWx: !0 }",
+"repl": "e.role === \"att\" && U(e, (l) => te(l) === \"US\") ? { drm: Me(e), byWx: !0 }",
+"rx": true,
+"probes": {
+"cards": "W17"
+},
+"count": 1
+},
+{
+"id": "K27",
+"desc": "A17: 2 pips con OKW",
+"find": "A17: () => U(l, (f) => t(f) === \"OKW\") ? { p: 1, d: 1 }",
+"repl": "A17: () => U(l, (f) => t(f) === \"OKW\") ? { p: 2, d: 1 }",
+"rx": true,
+"probes": {
+"cards": "A17"
+},
+"count": 1
+},
+{
+"id": "K28",
+"desc": "A19: turnos 1-6",
+"find": "A19: () => U(l, (f) => t(f) === \"OKH\") && n <= 7",
+"repl": "A19: () => U(l, (f) => t(f) === \"OKH\") && n <= 6",
+"rx": true,
+"probes": {
+"cards": "A19"
+},
+"count": 1
+},
+{
+"id": "K29",
+"desc": "A20: 2 pips",
+"find": "A20: () => U(l, (f) => t(f) === \"OKH\") && n <= 7 ? { p: 3, d: 1 }",
+"repl": "A20: () => U(l, (f) => t(f) === \"OKH\") && n <= 7 ? { p: 2, d: 1 }",
+"rx": true,
+"probes": {
+"cards": "A20"
+},
+"count": 1
+},
+{
+"id": "K30",
+"desc": "A21: turnos 1-4",
+"find": "A21: () => U(l, (f) => t(f) === \"OKH\") && n <= 5",
+"repl": "A21: () => U(l, (f) => t(f) === \"OKH\") && n <= 4",
+"rx": true,
+"probes": {
+"cards": "A21"
+},
+"count": 1
+},
+{
+"id": "K31",
+"desc": "A22: turnos 1-6",
+"find": "A22: () => U(l, (f) => t(f) === \"OKH\") && n <= 5",
+"repl": "A22: () => U(l, (f) => t(f) === \"OKH\") && n <= 6",
+"rx": true,
+"probes": {
+"cards": "A22"
+},
+"count": 1
+},
+{
+"id": "K32",
+"desc": "A24: 3 pips",
+"find": "A24: () => U(l, (f) => t(f) === \"OKW\") ? { p: 2, d: 1 }",
+"repl": "A24: () => U(l, (f) => t(f) === \"OKW\") ? { p: 3, d: 1 }",
+"rx": true,
+"probes": {
+"cards": "A24"
+},
+"count": 1
+},
+{
+"id": "K33",
+"desc": "A26: 0 pips con OKW",
+"find": "A26: () => U(l, (f) => t(f) === \"OKW\") ? { p: 1, d: 1 }",
+"repl": "A26: () => U(l, (f) => t(f) === \"OKW\") ? { p: 0, d: 1 }",
+"rx": true,
+"probes": {
+"cards": "A26"
+},
+"count": 1
+},
+{
+"id": "K34",
+"desc": "A29: DRM 0",
+"find": "A29: () => U(l, (f) => t(f) === \"OKW\") ? { p: 1, d: 1 }",
+"repl": "A29: () => U(l, (f) => t(f) === \"OKW\") ? { p: 1, d: 0 }",
+"rx": true,
+"probes": {
+"cards": "A29"
+},
+"count": 1
+},
+{
+"id": "K35",
+"desc": "A30: 2 pips",
+"find": "A30: () => U(l, (f) => t(f) === \"OKW\") ? { p: 1, d: 1 }",
+"repl": "A30: () => U(l, (f) => t(f) === \"OKW\") ? { p: 2, d: 1 }",
+"rx": true,
+"probes": {
+"cards": "A30"
+},
+"count": 1
+},
+{
+"id": "K36",
+"desc": "S13: fila >=38",
+"find": "gi(l.hex) >= 37",
+"repl": "gi(l.hex) >= 38",
+"rx": true,
+"probes": {
+"cards": "S13"
+},
+"count": 1
+},
+{
+"id": "K37",
+"desc": "S14: 2 pips",
+"find": "S14: () => ({ p: 1, d: 1 })",
+"repl": "S14: () => ({ p: 2, d: 1 })",
+"rx": true,
+"probes": {
+"cards": "S14"
+},
+"count": 1
+},
+{
+"id": "K38",
+"desc": "S15: turnos 1-4",
+"find": "S15: () => (n <= 3 ?",
+"repl": "S15: () => (n <= 4 ?",
+"rx": true,
+"probes": {
+"cards": "S15"
+},
+"count": 1
+},
+{
+"id": "K39",
+"desc": "S16: siempre 2 pips",
+"find": "S16: () => (n <= 3 ? { p: 1, d: 1 }",
+"repl": "S16: () => (n <= 3 ? { p: 2, d: 1 }",
+"rx": true,
+"probes": {
+"cards": "S16"
+},
+"count": 1
+},
+{
+"id": "K40",
+"desc": "S17: turnos 1-6",
+"find": "S17: () => (n <= 5 ?",
+"repl": "S17: () => (n <= 6 ?",
+"rx": true,
+"probes": {
+"cards": "S17"
+},
+"count": 1
+},
+{
+"id": "K41",
+"desc": "S19: turnos 1-2",
+"find": "S19: () => (n <= 3 ?",
+"repl": "S19: () => (n <= 2 ?",
+"rx": true,
+"probes": {
+"cards": "S19"
+},
+"count": 1
+},
+{
+"id": "K42",
+"desc": "S20: turnos 1-4",
+"find": "S20: () => (n <= 3 ?",
+"repl": "S20: () => (n <= 4 ?",
+"rx": true,
+"probes": {
+"cards": "S20"
+},
+"count": 1
+},
+{
+"id": "K43",
+"desc": "S21: turnos 1-2",
+"find": "S21: () => (n <= 3 ?",
+"repl": "S21: () => (n <= 2 ?",
+"rx": true,
+"probes": {
+"cards": "S21"
+},
+"count": 1
+},
+{
+"id": "K44",
+"desc": "S22: turnos 1-4",
+"find": "S22: () => (n <= 3 ?",
+"repl": "S22: () => (n <= 4 ?",
+"rx": true,
+"probes": {
+"cards": "S22"
+},
+"count": 1
+},
+{
+"id": "K45",
+"desc": "S23: fila <=30",
+"find": "gi(l.hex) <= 29",
+"repl": "gi(l.hex) <= 30",
+"rx": true,
+"probes": {
+"cards": "S23"
+},
+"count": 1
+},
+{
+"id": "K46",
+"desc": "S26: turnos 1-2",
+"find": "S26: () => (n <= 3 ?",
+"repl": "S26: () => (n <= 2 ?",
+"rx": true,
+"probes": {
+"cards": "S26"
+},
+"count": 1
+},
+{
+"id": "K47",
+"desc": "S29: 1 pip",
+"find": "S29: () => ({ p: 2, d: 1 })",
+"repl": "S29: () => ({ p: 1, d: 1 })",
+"rx": true,
+"probes": {
+"cards": "S29"
+},
+"count": 1
+},
+{
+"id": "K48",
+"desc": "S31: DRM 2",
+"find": "S31: () => ({ p: 2, d: 1 })",
+"repl": "S31: () => ({ p: 2, d: 2 })",
+"rx": true,
+"probes": {
+"cards": "S31"
+},
+"count": 1
+},
+{
+"id": "K49",
+"desc": "W18: 2 pips",
+"find": "W18: () => ({ p: 1, d: 1 })",
+"repl": "W18: () => ({ p: 2, d: 1 })",
+"rx": true,
+"probes": {
+"cards": "W18"
+},
+"count": 1
+},
+{
+"id": "K50",
+"desc": "W20: sólo británicos 3 pips",
+"find": "te(f) === \"UK\" || te(f) === \"CA\")",
+"repl": "te(f) === \"UK\")",
+"rx": true,
+"probes": {
+"cards": "W20"
+},
+"count": 1
+},
+{
+"id": "K51",
+"desc": "W22: cualquier americano 3 pips",
+"find": "te(f) === \"US\" && cn(f))",
+"repl": "te(f) === \"US\")",
+"rx": true,
+"probes": {
+"cards": "W22"
+},
+"count": 1
+},
+{
+"id": "K52",
+"desc": "W23: sin franceses",
+"find": "W23: () => U(l, (f) => te(f) === \"US\" || te(f) === \"FR\")",
+"repl": "W23: () => U(l, (f) => te(f) === \"US\")",
+"rx": true,
+"probes": {
+"cards": "W23"
+},
+"count": 1
+},
+{
+"id": "K53",
+"desc": "W24: Italia no cuenta",
+"find": "W24: () => (s ? { p: 2, d: 1 } : { p: 1, d: 1 })",
+"repl": "W24: () => (s ? { p: 1, d: 1 } : { p: 1, d: 1 })",
+"rx": true,
+"probes": {
+"cards": "W24"
+},
+"count": 1
+},
+{
+"id": "K54",
+"desc": "clima Nieve +2 (cartas por clima)",
+"find": "({ fair: 2, snow: 1, mud: 0 })",
+"repl": "({ fair: 2, snow: 2, mud: 0 })",
+"rx": true,
+"probes": {
+"cards": "S7,A2,W4"
+},
+"count": 1
+},
+{
+"id": "K55",
+"desc": "HQ: DRM del defensor con signo del atacante",
+"find": "(a.hqCombatDrm || 0) + r * n.drm",
+"repl": "(a.hqCombatDrm || 0) + n.drm",
+"rx": true,
+"probes": {
+"cards": "A19,S14,W18,S15"
+},
+"count": 1
+},
+{
+"id": "T10",
+"desc": "retirada: «más lejos» admite igual distancia",
+"find": "wa(l, s, b) === wa(l, s, u) + 1",
+"repl": "wa(l, s, b) >= wa(l, s, u) + 1",
+"rx": true,
+"probes": {
+"ret": 1
+},
+"count": 1
+},
+{
+"id": "T11",
+"desc": "retirada: hex adicional 2 más",
+"find": "b = Le(e, l, c, r + 1)), (t = !0)",
+"repl": "b = Le(e, l, c, r + 2)), (t = !0)",
+"rx": true,
+"probes": {
+"ret": 1
+},
+"count": 1
+},
+{
+"id": "T12",
+"desc": "retirada de grupo: sólo con >2 unidades",
+"find": "n.length > 1 && n.every((c) => s[c.id].length) && !mt(e, n, s)",
+"repl": "n.length > 2 && n.every((c) => s[c.id].length) && !mt(e, n, s)",
+"rx": true,
+"probes": {
+"ret": 1
+},
+"count": 1
+},
+{
+"id": "T13",
+"desc": "retirada de grupo: nunca groupStuck",
+"find": "mt(e, n, s) || (i = !0)",
+"repl": "mt(e, n, s) || (i = !1)",
+"rx": true,
+"probes": {
+"ret": 1
+},
+"count": 1
+},
+{
+"id": "T14",
+"desc": "retirada: unidad sin camino no se elimina",
+"find": "en(e, t, \"sin camino de retirada\")",
+"repl": "0",
+"rx": true,
+"probes": {
+"ret": 1
+},
+"count": 1
+},
+{
+"id": "T15",
+"desc": "retirada: groupStuck invertido",
+"find": "n.options[t.id].length && !n.groupStuck",
+"repl": "n.options[t.id].length && n.groupStuck",
+"rx": true,
+"probes": {
+"ret": 1
+},
+"count": 1
+},
+{
+"id": "T16",
+"desc": "impactos: mitad hacia abajo",
+"find": "Math.floor((r.dHits + 1) / 2)",
+"repl": "Math.floor(r.dHits / 2)",
+"rx": true,
+"probes": {
+"ret": 1
+},
+"count": 1
+},
+{
+"id": "T17",
+"desc": "retirada máxima: no se reduce por falta de camino",
+"find": "i > 1 && o.length &&",
+"repl": "i > 99 && o.length &&",
+"rx": true,
+"probes": {
+"ret": 1
+},
+"count": 1
+},
+{
+"id": "T18",
+"desc": "canRetreat: sólo 1 hex",
+"find": "(o) => Le(e, l, o, 1).length || Le(e, l, o, 2).length",
+"repl": "(o) => Le(e, l, o, 1).length",
+"rx": true,
+"probes": {
+"ret": 1
+},
+"count": 1
+},
+{
+"id": "T19",
+"desc": "canRetreat con fortaleza: >= sin descontar",
+"find": "r.dHits - 1 >= t.reduce",
+"repl": "r.dHits >= t.reduce",
+"rx": true,
+"probes": {
+"ret": 1
+},
+"count": 1
+},
+{
+"id": "T20",
+"desc": "retirada pedida > máximo permitida",
+"find": "a.retreatHexes > n.retreatMax",
+"repl": "a.retreatHexes > n.retreatMax + 1",
+"rx": true,
+"probes": {
+"ret": 1
+},
+"count": 1
+},
+{
+"id": "T21",
+"desc": "retirada: apilamiento de destino ignorado",
+"find": "[...o].filter((u) => Qa.stackOk(e, [a.id], u, a.faction))",
+"repl": "[...o]",
+"rx": true,
+"probes": {
+"ret": 1
+},
+"count": 1
+},
+{
+"id": "T22",
+"desc": "retirada: ZOC enemiga no impide",
+"find": "l.sideInZoc(u, b, i) ||",
+"repl": "false ||",
+"rx": true,
+"probes": {
+"ret": 1
+},
+"count": 1
+},
+{
+"id": "T23",
+"desc": "retirada: ocupante enemigo no impide",
+"find": "ja(e).some( (p) => p.hex === b && V(p.faction) !== V(a.faction), ) ||",
+"repl": "false ||",
+"rx": true,
+"probes": {
+"ret": 1
+},
+"count": 1
+},
+{
+"id": "T24",
+"desc": "retirada: playa sin restricción Eje",
+"find": "(a.faction !== \"WEST\" && (l.side(u, b) || {}).beach) ||",
+"repl": "false ||",
+"rx": true,
+"probes": {
+"ret": 1
+},
+"count": 1
+},
+{
+"id": "T25",
+"desc": "retirada de partisano: cualquier país",
+"find": "l.hexes[s].country === n && !Object.values(e.partisans)",
+"repl": "!Object.values(e.partisans)",
+"rx": true,
+"probes": {
+"ret": 1
+},
+"count": 1
+},
+{
+"id": "T26",
+"desc": "retirada de partisano: hex con partisano permitido",
+"find": "!Object.values(e.partisans).some((t) => t.hex === s) &&",
+"repl": "true &&",
+"rx": true,
+"probes": {
+"ret": 1
+},
+"count": 1
+},
+{
+"id": "A20",
+"desc": "control: empate asigna a la primera ideología",
+"find": "n[i] = o && o.ids.size === 1 ? [...o.ids][0] : null;",
+"repl": "n[i] = o ? [...o.ids][0] : null;",
+"rx": true,
+"probes": {
+"ctl": 1
+},
+"count": 1
+},
+{
+"id": "A21",
+"desc": "control: distancia admite d<= (propaga a mayores)",
+"find": "else if (i.d === s.d + 1) for (let o of s.ids) i.ids.add(o);",
+"repl": "else if (i.d <= s.d + 1) for (let o of s.ids) i.ids.add(o);",
+"rx": true,
+"probes": {
+"ctl": 1
+},
+"count": 1
+},
+{
+"id": "A22",
+"desc": "control: ciudades no son fuente",
+"find": "for (let [i, o] of Object.entries(a)) s.push({ hex: i, ideo: o });",
+"repl": "for (let [i, o] of Object.entries({})) s.push({ hex: i, ideo: o });",
+"rx": true,
+"probes": {
+"ctl": 1
+},
+"count": 1
+},
+{
+"id": "A23",
+"desc": "control: partisanos cuentan como fuente",
+"find": "i.kind !== \"partisan\" && ol(i) && s.push({ hex: i.hex, ideo: Ie(i.faction) });",
+"repl": "ol(i) && s.push({ hex: i.hex, ideo: Ie(i.faction) });",
+"rx": true,
+"probes": {
+"ctl": 1
+},
+"count": 1
+},
+{
+"id": "A24",
+"desc": "control: unidades sin ZOC no cuentan (sin filtro)",
+"find": "ol(i) && s.push({ hex: i.hex, ideo: Ie(i.faction) });",
+"repl": "s.push({ hex: i.hex, ideo: Ie(i.faction) });",
+"rx": true,
+"probes": {
+"ctl": 1
+},
+"count": 1
+},
+{
+"id": "A25",
+"desc": "control: hex vacío sin fuente -> Eje",
+"find": "n[i] = o && o.ids.size === 1 ? [...o.ids][0] : null;",
+"repl": "n[i] = o && o.ids.size === 1 ? [...o.ids][0] : \"AXIS\";",
+"rx": true,
+"probes": {
+"ctl": 1
+},
+"count": 1
+},
+{
+"id": "A26",
+"desc": "control de ciudad cambia aunque haya 2 ideologías",
+"find": "s.size === 1 && e[n] !== t &&",
+"repl": "e[n] !== t &&",
+"rx": true,
+"probes": {
+"ctl": 1
+},
+"count": 1
+},
+{
+"id": "A27",
+"desc": "vecindad de control: no propaga por vecinos",
+"find": "for (let t of e.walk(n)) { let i = a.get(t);",
+"repl": "for (let t of []) { let i = a.get(t);",
+"rx": true,
+"probes": {
+"ctl": 1
+},
+"count": 1
+},
+{
+"id": "X01",
+"desc": "carta situacional: robo +1",
+"find": "case \"draw_action_cards\": qt(e, a.F, n.n);",
+"repl": "case \"draw_action_cards\": qt(e, a.F, n.n + 1);",
+"rx": true,
+"probes": {
+"sit": 1
+},
+"count": 1
+},
+{
+"id": "X02",
+"desc": "carta situacional: roba 1 menos",
+"find": "case \"draw_action_cards\": qt(e, a.F, n.n);",
+"repl": "case \"draw_action_cards\": qt(e, a.F, n.n - 1);",
+"rx": true,
+"probes": {
+"sit": 1
+},
+"count": 1
+},
+{
+"id": "V01",
+"desc": "avance: hasta 3 unidades",
+"find": "if (s.length > 2) throw new Error(\"m\\xE1ximo 2\");",
+"repl": "if (s.length > 3) throw new Error(\"m\\xE1ximo 2\");",
+"rx": true,
+"probes": {
+"adv": 1
+},
+"count": 1
+},
+{
+"id": "V02",
+"desc": "avance: sin límite de apilamiento conjunto",
+"find": "if (!Qa.stackOk(e, s, r.target, r.F))",
+"repl": "if (false)",
+"rx": true,
+"probes": {
+"adv": 1
+},
+"count": 1
+},
+{
+"id": "V03",
+"desc": "avance: unidad repetida permitida",
+"find": "if (new Set(s).size !== s.length)",
+"repl": "if (false)",
+"rx": true,
+"probes": {
+"adv": 1
+},
+"count": 1
+},
+{
+"id": "V04",
+"desc": "avance: unidades no ofrecidas permitidas",
+"find": "if (!n.options.some((i) => i.id === t))",
+"repl": "if (false)",
+"rx": true,
+"probes": {
+"adv": 1
+},
+"count": 1
+},
+{
+"id": "V05",
+"desc": "avance: el hex vacío exige sin partisanos ni unidades (sólo unidades)",
+"find": "!Hl(e, r.target).length && !gt(e, r.target).filter((o) => !o.removed).length",
+"repl": "!Hl(e, r.target).length",
+"rx": true,
+"probes": {
+"adv": 1
+},
+"count": 1
+},
+{
+"id": "V06",
+"desc": "avance: opciones sin comprobar apilamiento individual",
+"find": "Qa.stackOk(e, [o.id], r.target, r.F) && !(r.target === me().ME_HEX",
+"repl": "!(r.target === me().ME_HEX",
+"rx": true,
+"probes": {
+"adv": 1
+},
+"count": 1
+},
+{
+"id": "V07",
+"desc": "avance: ME permitido a no occidentales",
+"find": "&& !(r.target === me().ME_HEX && V(o.faction) !== \"WEST\")",
+"repl": "",
+"rx": true,
+"probes": {
+"adv": 1
+},
+"count": 1
+},
+{
+"id": "V08",
+"desc": "avance: el Eje cruza playa",
+"find": "!(V(o.faction) === \"AXIS\" && (l.side(o.hex, r.target) || {}).beach) &&",
+"repl": "",
+"rx": true,
+"probes": {
+"adv": 1
+},
+"count": 1
+}
+]
