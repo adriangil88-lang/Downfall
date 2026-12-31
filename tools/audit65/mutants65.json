@@ -1,0 +1,604 @@
+[
+ {
+  "id": "V01",
+  "desc": "hs: SOV gana objetivo occidental +2→+1",
+  "find": "? e === \"WEST\" ? 2 : 1",
+  "repl": "? e === \"WEST\" ? 1 : 1",
+  "rx": true
+ },
+ {
+  "id": "V02",
+  "desc": "hs: OESTE gana objetivo soviético -2→-1",
+  "find": "? e === \"SOV\" ? -2 : -1",
+  "repl": "? e === \"SOV\" ? -1 : -1",
+  "rx": true
+ },
+ {
+  "id": "V03",
+  "desc": "hs: pérdida de objetivo soviético/occ. a Eje: la otra parte +1→+2",
+  "find": ": e === \"SOV\" ? -1 : 1;",
+  "repl": ": e === \"SOV\" ? -1 : 2;",
+  "rx": true
+ },
+ {
+  "id": "V04",
+  "desc": "hs: pérdida del Oeste a Eje -1→0",
+  "find": ": e === \"SOV\" ? -1 : 1;",
+  "repl": ": e === \"SOV\" ? 0 : 1;",
+  "rx": true
+ },
+ {
+  "id": "V05",
+  "desc": "clamp VP máx 10→11",
+  "find": "Math.max(-10, Math.min(10, e.vp + hs(r, a)))",
+  "repl": "Math.max(-10, Math.min(11, e.vp + hs(r, a)))",
+  "rx": false
+ },
+ {
+  "id": "V06",
+  "desc": "clamp VP mín -10→-11",
+  "find": "Math.max(-10, Math.min(10, e.vp + hs(r, a)))",
+  "repl": "Math.max(-11, Math.min(10, e.vp + hs(r, a)))",
+  "rx": false
+ },
+ {
+  "id": "V07",
+  "desc": "clamp VP eventos máx 10→9",
+  "find": "Math.max(-10, Math.min(10, e.vp + r))",
+  "repl": "Math.max(-10, Math.min(9, e.vp + r))",
+  "rx": false
+ },
+ {
+  "id": "V08",
+  "desc": "fin: SOV gana con 10 VP → 11",
+  "find": "e.vp >= 10",
+  "repl": "e.vp >= 11",
+  "rx": false
+ },
+ {
+  "id": "V09",
+  "desc": "fin: Oeste gana con -10 VP → -11",
+  "find": "e.vp <= -10",
+  "repl": "e.vp <= -11",
+  "rx": false
+ },
+ {
+  "id": "V10",
+  "desc": "Oslo cuenta como objetivo para la rendición",
+  "find": "new Set([\"Oslo\"])",
+  "repl": "new Set([])",
+  "rx": false
+ },
+ {
+  "id": "V11",
+  "desc": "rendición: empate gana el dueño de Berlín → ganador por signo",
+  "find": "winner: e.objectives[l],\n                  reason: \"Alemania se rinde (empate: Berl\\xEDn)\"",
+  "repl": "winner: \"WEST\",\n                  reason: \"Alemania se rinde (empate: Berl\\xEDn)\"",
+  "rx": true
+ },
+ {
+  "id": "V12",
+  "desc": "T8 periodo 3 sólo en turno 7",
+  "find": "n && e.turn === 8",
+  "repl": "n && e.turn === 7",
+  "rx": false
+ },
+ {
+  "id": "V13",
+  "desc": "T8 empate cartas invertido",
+  "find": "winner: a.SOV > a.WEST ? \"SOV\" : \"WEST\",\n              reason: \"turno 8: cartas\"",
+  "repl": "winner: a.SOV < a.WEST ? \"SOV\" : \"WEST\",\n              reason: \"turno 8: cartas\"",
+  "rx": true
+ },
+ {
+  "id": "V14",
+  "desc": "T8 empate: se ignora Berlín",
+  "find": "return r\n        ? { winner: r, reason: \"turno 8: Berl\\xEDn\" }",
+  "repl": "return false\n        ? { winner: r, reason: \"turno 8: Berl\\xEDn\" }",
+  "rx": true
+ },
+ {
+  "id": "V15",
+  "desc": "VE-Day empate partisanos invertido",
+  "find": "? { winner: a.SOV > a.WEST ? \"SOV\" : \"WEST\" }\n          : { winner: e.objectives[l] || null }",
+  "repl": "? { winner: a.SOV < a.WEST ? \"SOV\" : \"WEST\" }\n          : { winner: e.objectives[l] || null }",
+  "rx": true
+ },
+ {
+  "id": "V16",
+  "desc": "VE-Day: ignora VP (gana por partisanos primero)",
+  "find": "return e.vp !== 0\n        ? { winner: e.vp > 0 ? \"SOV\" : \"WEST\" }\n        : a.SOV !== a.WEST",
+  "repl": "return e.vp > 99\n        ? { winner: e.vp > 0 ? \"SOV\" : \"WEST\" }\n        : a.SOV !== a.WEST",
+  "rx": true
+ },
+ {
+  "id": "V17",
+  "desc": "Marea Roja: ≥6→≥5 partisanos soviéticos",
+  "find": "soviet_partisans_gte: 6",
+  "repl": "soviet_partisans_gte: 5",
+  "rx": false
+ },
+ {
+  "id": "V18",
+  "desc": "Marea Roja: ≥10→≥9 objetivos",
+  "find": "soviet_objectives_gte: 10",
+  "repl": "soviet_objectives_gte: 9",
+  "rx": false
+ },
+ {
+  "id": "V19",
+  "desc": "ONU: ≥6→≥7 partisanos occidentales",
+  "find": "west_partisans_gte: 6",
+  "repl": "west_partisans_gte: 7",
+  "rx": false
+ },
+ {
+  "id": "V20",
+  "desc": "ONU: ≥10→≥11 objetivos",
+  "find": "west_objectives_gte: 10",
+  "repl": "west_objectives_gte: 11",
+  "rx": false
+ },
+ {
+  "id": "V21",
+  "desc": "ONU turnos 5-8: +1 VP → +2",
+  "find": "turns_5_8: { op: \"vp\", args: { n: 1 } }",
+  "repl": "turns_5_8: { op: \"vp\", args: { n: 2 } }",
+  "rx": false
+ },
+ {
+  "id": "V22",
+  "desc": "ONU turnos 1-4: roba 1→2",
+  "find": "turns_1_4: { op: \"draw_action\", args: { n: 1 } }",
+  "repl": "turns_1_4: { op: \"draw_action\", args: { n: 2 } }",
+  "rx": false
+ },
+ {
+  "id": "W01",
+  "desc": "periodo: umbral 61→60",
+  "find": "e >= 61 ? 3 : e >= 31 ? 2 : 1",
+  "repl": "e >= 60 ? 3 : e >= 31 ? 2 : 1",
+  "rx": false
+ },
+ {
+  "id": "W02",
+  "desc": "periodo: umbral 31→32",
+  "find": "e >= 61 ? 3 : e >= 31 ? 2 : 1",
+  "repl": "e >= 61 ? 3 : e >= 32 ? 2 : 1",
+  "rx": false
+ },
+ {
+  "id": "W03",
+  "desc": "clima: sin tope por el marcador más adelantado",
+  "find": "u > c && (u = c)",
+  "repl": "u > c && (u = u)",
+  "rx": false
+ },
+ {
+  "id": "W04",
+  "desc": "clima: se mueve aunque esté por delante del marcador",
+  "find": "r.circ === n.circ && r.pos > n.pos",
+  "repl": "r.circ === n.circ && r.pos > n.pos + 1000",
+  "rx": false
+ },
+ {
+  "id": "W05",
+  "desc": "clima: tirada +1",
+  "find": "u = r.pos + a,",
+  "repl": "u = r.pos + a + 1,",
+  "rx": false
+ },
+ {
+  "id": "W06",
+  "desc": "clima: nuevo turno por circ <",
+  "find": "r.circ < n.circ",
+  "repl": "r.circ < n.circ - 5",
+  "rx": false
+ },
+ {
+  "id": "W07",
+  "desc": "clima: ignora nuevo turno por circ",
+  "find": "o && (s.newTurn = !0)",
+  "repl": "false && (s.newTurn = !0)",
+  "rx": false
+ },
+ {
+  "id": "W08",
+  "desc": "iniciativa: vuelta de 91 en 92",
+  "find": "i > Ia && ((i = 1), r.circ++)",
+  "repl": "i > Ia + 1 && ((i = 1), r.circ++)",
+  "rx": false
+ },
+ {
+  "id": "N01",
+  "desc": "turno nuevo: tabla clima casilla 2",
+  "find": "(e.turn += 1), (e.weather = Yn(e.turn, 1))",
+  "repl": "(e.turn += 1), (e.weather = Yn(e.turn, 2))",
+  "rx": false
+ },
+ {
+  "id": "N02",
+  "desc": "turno nuevo: refuerzos un turno después",
+  "find": "Number(s[b]) === e.turn",
+  "repl": "Number(s[b]) === e.turn + 1",
+  "rx": false
+ },
+ {
+  "id": "N03",
+  "desc": "turno nuevo: la carta de evento gastada no se baraja",
+  "find": "t.spent && (i.push(t.spent), (t.spent = null))",
+  "repl": "t.spent && (t.spent = null)",
+  "rx": false
+ },
+ {
+  "id": "N04",
+  "desc": "turno nuevo: aéreos vacíos del Oeste no cuentan",
+  "find": "countEmptyDiscardWestAir: !0",
+  "repl": "countEmptyDiscardWestAir: !1",
+  "rx": false
+ },
+ {
+  "id": "N05",
+  "desc": "turno nuevo: no se devuelven marcadores de orden al cup",
+  "find": "f.boxes[u] && (e.cup.push(f.boxes[u]), (f.boxes[u] = null))",
+  "repl": "f.boxes[u] && (f.boxes[u] = null)",
+  "rx": false
+ },
+ {
+  "id": "R01",
+  "desc": "recluta 4→3 pasos",
+  "find": "recruitSteps: 4",
+  "repl": "recruitSteps: 3",
+  "rx": false
+ },
+ {
+  "id": "R02",
+  "desc": "mecaniza OKW 1→2",
+  "find": "OKW: 1, OKH: 2, SOV: 2, WEST: 2",
+  "repl": "OKW: 2, OKH: 2, SOV: 2, WEST: 2",
+  "rx": false
+ },
+ {
+  "id": "R03",
+  "desc": "mecaniza OKH 2→1",
+  "find": "OKW: 1, OKH: 2, SOV: 2, WEST: 2",
+  "repl": "OKW: 1, OKH: 1, SOV: 2, WEST: 2",
+  "rx": false
+ },
+ {
+  "id": "R04",
+  "desc": "mecaniza SOV 2→3",
+  "find": "OKW: 1, OKH: 2, SOV: 2, WEST: 2",
+  "repl": "OKW: 1, OKH: 2, SOV: 3, WEST: 2",
+  "rx": false
+ },
+ {
+  "id": "R05",
+  "desc": "mecaniza WEST 2→1",
+  "find": "OKW: 1, OKH: 2, SOV: 2, WEST: 2",
+  "repl": "OKW: 1, OKH: 2, SOV: 2, WEST: 1",
+  "rx": false
+ },
+ {
+  "id": "S01",
+  "desc": "suministro: tras 3 hexes también sin raíl hasta 4",
+  "find": "if (h.n >= 3 && !g) continue;",
+  "repl": "if (h.n >= 4 && !g) continue;",
+  "rx": false
+ },
+ {
+  "id": "S02",
+  "desc": "suministro: tope de hexes 3→4",
+  "find": "Math.min(3, h.n + 1)",
+  "repl": "Math.min(4, h.n + 1)",
+  "rx": false
+ },
+ {
+  "id": "S03",
+  "desc": "suministro: ZOC enemiga siempre bloquea (sin excepción de unidad amiga)",
+  "find": "(c.has(m) && !p.has(m))",
+  "repl": "c.has(m)",
+  "rx": false
+ },
+ {
+  "id": "S04",
+  "desc": "suministro: control enemigo no bloquea",
+  "find": "(!x(m) && !y(m))",
+  "repl": "(false)",
+  "rx": false
+ },
+ {
+  "id": "S05",
+  "desc": "suministro: Egipto/Libia usan el clima actual",
+  "find": "? \"fair\"\n                : r.weather;",
+  "repl": "? r.weather\n                : r.weather;",
+  "rx": true
+ },
+ {
+  "id": "S06",
+  "desc": "suministro: terreno difícil sin raíl permitido",
+  "find": "&& !j.rail)\n            continue;",
+  "repl": "&& false)\n            continue;",
+  "rx": true
+ },
+ {
+  "id": "A01",
+  "desc": "colocación aérea: puertos sin ciudad no sirven",
+  "find": "!(u.city || u.port || i.has(f))",
+  "repl": "!(u.city || i.has(f))",
+  "rx": false
+ },
+ {
+  "id": "A02",
+  "desc": "colocación aérea: ZOC enemiga siempre prohíbe",
+  "find": "(l.hexInZoc(f, n.enemyPos) && !s.has(f))",
+  "repl": "l.hexInZoc(f, n.enemyPos)",
+  "rx": false
+ },
+ {
+  "id": "A03",
+  "desc": "colocación aérea: hex sin control permitido → prohibido",
+  "find": "if (p != null && p !== r) continue;",
+  "repl": "if (p == null || p !== r) continue;",
+  "rx": false
+ },
+ {
+  "id": "A04",
+  "desc": "colocación aérea: Oriente Medio (área) permitido como hex",
+  "find": "u.meArea ||",
+  "repl": "false ||",
+  "rx": false
+ },
+ {
+  "id": "A05",
+  "desc": "colocación aérea: varios aéreos por hex",
+  "find": "t.has(f) ||",
+  "repl": "false ||",
+  "rx": false
+ },
+ {
+  "id": "A06",
+  "desc": "colocación aérea Oeste: sin área Oriente Medio",
+  "find": "[\"United Kingdom\", \"Middle East\"]",
+  "repl": "[\"United Kingdom\"]",
+  "rx": false
+ },
+ {
+  "id": "A07",
+  "desc": "banderas aéreas OKH sin Rumanía",
+  "find": "let f = {\n          OKH: [\"BG\", \"FI\", \"HU\", \"IT\", \"RO\", \"SK\", \"VLASOV\", \"GE\"],",
+  "repl": "let f = {\n          OKH: [\"BG\", \"FI\", \"HU\", \"IT\", \"SK\", \"VLASOV\", \"GE\"],",
+  "rx": true
+ },
+ {
+  "id": "A08",
+  "desc": "banderas aéreas Oeste sin Francia",
+  "find": "let f = {\n          OKH: [\"BG\", \"FI\", \"HU\", \"IT\", \"RO\", \"SK\", \"VLASOV\", \"GE\"],\n          OKW: [\"FR\", \"BG\", \"IT\", \"GE\"],\n          SOV: [\"SU\", \"YU\"],\n          WEST: [\"US\", \"FR\", \"CA\", \"UK\", \"NZ\", \"MULBERRY\"],",
+  "repl": "let f = {\n          OKH: [\"BG\", \"FI\", \"HU\", \"IT\", \"RO\", \"SK\", \"VLASOV\", \"GE\"],\n          OKW: [\"FR\", \"BG\", \"IT\", \"GE\"],\n          SOV: [\"SU\", \"YU\"],\n          WEST: [\"US\", \"CA\", \"UK\", \"NZ\", \"MULBERRY\"],",
+  "rx": true
+ },
+ {
+  "id": "A09",
+  "desc": "Mulberry no es fuente para el UK",
+  "find": "(d === \"MULBERRY\" && [\"US\", \"CA\", \"UK\"].includes(a))",
+  "repl": "(d === \"MULBERRY\" && [\"US\", \"CA\"].includes(a))",
+  "rx": false
+ },
+ {
+  "id": "A10",
+  "desc": "VLASOV sólo 3230",
+  "find": "(String(h) === \"3230\" || String(h) === \"3528\")) ||\n                (d === \"MULBERRY\"",
+  "repl": "(String(h) === \"3230\")) ||\n                (d === \"MULBERRY\"",
+  "rx": true
+ },
+ {
+  "id": "T01",
+  "desc": "retirada: mitad hacia abajo",
+  "find": "i = Math.floor((r.dHits + 1) / 2)",
+  "repl": "i = Math.floor(r.dHits / 2)",
+  "rx": false
+ },
+ {
+  "id": "T02",
+  "desc": "retirada: retreatMax sin reducir por falta de camino",
+  "find": "i > 1 &&",
+  "repl": "i > 99 &&",
+  "rx": false
+ },
+ {
+  "id": "T03",
+  "desc": "retirada con fortaleza: basta 0 impactos restantes",
+  "find": "r.dHits - 1 >=",
+  "repl": "r.dHits >=",
+  "rx": false
+ },
+ {
+  "id": "T04",
+  "desc": "retirada con fortaleza: tope sin descontar pasos",
+  "find": "i > r.dHits - o",
+  "repl": "i > r.dHits - o + 1",
+  "rx": false
+ },
+ {
+  "id": "T05",
+  "desc": "retirada: Eje puede cruzar playa",
+  "find": "(a.faction !== \"WEST\" && (l.side(u, b) || {}).beach)",
+  "repl": "false",
+  "rx": false
+ },
+ {
+  "id": "T06",
+  "desc": "retirada: sin hex adicional por apilamiento",
+  "find": "b.length || ((b = Le(e, l, c, r + 1)), (t = !0))",
+  "repl": "b.length || (t = !0)",
+  "rx": false
+ },
+ {
+  "id": "T07",
+  "desc": "fronteras: país vacío no se puede cruzar",
+  "find": "o.some((u) => V(u.faction) === \"AXIS\") ||\n        !o.length",
+  "repl": "o.some((u) => V(u.faction) === \"AXIS\")",
+  "rx": true
+ },
+ {
+  "id": "T08",
+  "desc": "retirada: ZOC enemiga no impide entrar",
+  "find": "(i.includes(b) ||\n                ja(e).some(",
+  "repl": "(false ||\n                ja(e).some(",
+  "rx": true
+ },
+ {
+  "id": "K01",
+  "desc": "apilamiento: 3 unidades",
+  "find": "r.length > a.maxUnits",
+  "repl": "r.length > a.maxUnits + 1",
+  "rx": false
+ },
+ {
+  "id": "K02",
+  "desc": "apilamiento: 7 pips",
+  "find": "<= a.maxPips",
+  "repl": "<= a.maxPips + 1",
+  "rx": false
+ },
+ {
+  "id": "K03",
+  "desc": "apilamiento: 2 partisanos",
+  "find": "e.filter((n) => n.kind === \"partisan\").length < 1",
+  "repl": "e.filter((n) => n.kind === \"partisan\").length < 2",
+  "rx": false
+ },
+ {
+  "id": "K04",
+  "desc": "apilamiento: 2 aéreos",
+  "find": "e.filter((n) => n.kind === \"air\").length < 1",
+  "repl": "e.filter((n) => n.kind === \"air\").length < 2",
+  "rx": false
+ },
+ {
+  "id": "O01",
+  "desc": "Escasez: pagar 3→2 de iniciativa",
+  "find": "{ id: \"pay\", label: \"Pagar 3 de iniciativa\", initiative: 3 }",
+  "repl": "{ id: \"pay\", label: \"Pagar 3 de iniciativa\", initiative: 2 }",
+  "rx": false
+ },
+ {
+  "id": "O02",
+  "desc": "Escasez: descartar siempre ofrecido (aun sin cartas)",
+  "find": "...(l > 0\n            ? [{ id: \"discard\"",
+  "repl": "...(l >= 0\n            ? [{ id: \"discard\"",
+  "rx": true
+ },
+ {
+  "id": "O03",
+  "desc": "Re-Seed cuesta 2 en vez de 3",
+  "find": "Ze(e, a, 3), ql(e)",
+  "repl": "Ze(e, a, 2), ql(e)",
+  "rx": false
+ },
+ {
+  "id": "O04",
+  "desc": "Re-Seed: ofrecido aunque haya marcadores válidos",
+  "find": "return r.length > 0 && dl(e, l, a).length === 0;",
+  "repl": "return r.length > 0;",
+  "rx": false
+ },
+ {
+  "id": "O05",
+  "desc": "Re-Seed: nunca obligatoria",
+  "find": "Nn(e, l, a, r) && a.planning === null",
+  "repl": "Nn(e, l, a, r) && false",
+  "rx": false
+ },
+ {
+  "id": "O06",
+  "desc": "Fallo de mando: paga el propio activo",
+  "find": "Ze(e, al.otherAxis(r), n.total)",
+  "repl": "Ze(e, r, n.total)",
+  "rx": false
+ },
+ {
+  "id": "O07",
+  "desc": "Escasez: el oponente es el propio activo",
+  "find": "he(e, \"material_shortages\", { opponent: al.otherAxis(r) })",
+  "repl": "he(e, \"material_shortages\", { opponent: r })",
+  "rx": false
+ },
+ {
+  "id": "O08",
+  "desc": "A14 Reichswerke roba 3",
+  "find": "{ op: \"draw_action_cards\", args: { n: 2 } },\n            { op: \"discard_action_cards\", args: { n: 1, chosen_by: \"owner\" } },",
+  "repl": "{ op: \"draw_action_cards\", args: { n: 3 } },\n            { op: \"discard_action_cards\", args: { n: 1, chosen_by: \"owner\" } },",
+  "rx": true
+ },
+ {
+  "id": "O09",
+  "desc": "Re-Seed: sólo rellena 9 casillas",
+  "find": "for (let r = 0; r < 10 && l.length; r++) {\n        let n = Math.floor(a.f() * l.length);",
+  "repl": "for (let r = 0; r < 9 && l.length; r++) {\n        let n = Math.floor(a.f() * l.length);",
+  "rx": true
+ },
+ {
+  "id": "O10",
+  "desc": "dado de efectos persistentes +2",
+  "find": "s && s.factions.map((t) => kr[t]).includes(e) && (r += s.value);",
+  "repl": "s && s.factions.map((t) => kr[t]).includes(e) && (r += s.value + 1);",
+  "rx": false
+ },
+ {
+  "id": "V23",
+  "desc": "ONU: límite turnos 1-4 → 1-5",
+  "find": "if (e.turn <= 4)\n        return { push: [{ op: \"draw_for\", args: { faction: s } }] };",
+  "repl": "if (e.turn <= 5)\n        return { push: [{ op: \"draw_for\", args: { faction: s } }] };",
+  "rx": true
+ },
+ {
+  "id": "V24",
+  "desc": "ONU: +1 VP → +2 VP (turnos 5-8)",
+  "find": "Br(e, s, 1);\n    };\n    I.draw_for",
+  "repl": "Br(e, s, 2);\n    };\n    I.draw_for",
+  "rx": true
+ },
+ {
+  "id": "V25",
+  "desc": "ONU: empate de objetivos también da carta/PV (se quita el return)",
+  "find": "if (r === n) return;\n      let s = r > n ? \"SOV\" : \"WEST\";",
+  "repl": "let s = r > n ? \"SOV\" : \"WEST\";",
+  "rx": true
+ },
+ {
+  "id": "R06",
+  "desc": "recluta: n=4 del pendiente (código real) → 3",
+  "find": "n: 4,\n maxShock:",
+  "repl": "n: 3,\n maxShock:",
+  "rx": true
+ },
+ {
+  "id": "K05",
+  "desc": "apilamiento vivo (La): 3 unidades",
+  "find": "t.length <= 2 &&",
+  "repl": "t.length <= 3 &&",
+  "rx": false
+ },
+ {
+  "id": "K06",
+  "desc": "apilamiento vivo (La): 7 pips",
+  "find": "<= (i ? 4 : 6)",
+  "repl": "<= (i ? 4 : 7)",
+  "rx": false
+ },
+ {
+  "id": "K07",
+  "desc": "apilamiento vivo (La): playa 5 pasos",
+  "find": "<= (i ? 4 : 6)",
+  "repl": "<= (i ? 5 : 6)",
+  "rx": false
+ },
+ {
+  "id": "K08",
+  "desc": "apilamiento vivo (La): Oriente Medio también Eje",
+  "find": "le(r) !== \"WEST\"\n ? !1\n : !Nr",
+  "repl": "false\n ? !1\n : !Nr",
+  "rx": true
+ }
+]

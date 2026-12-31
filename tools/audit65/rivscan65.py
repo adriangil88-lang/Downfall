@@ -1,0 +1,32 @@
+import json,math,numpy as np
+from PIL import Image
+from scipy import ndimage as ndi
+Image.MAX_IMAGE_PIXELS=None
+im=np.asarray(Image.open('/home/claude/work/vmod/images/Downfall Map.jpg').convert('RGB')).astype(int)
+R,G,B=im[...,0],im[...,1],im[...,2]
+blue=(B-R>55)&(B>130)&(B-G>10)
+# banda estrecha = azul tras abrir con elemento 3x3 y quitar regiones anchas (mar): erosionar 9 px => núcleo de mar
+core=ndi.binary_erosion(blue,structure=np.ones((3,3)),iterations=7)
+sea=ndi.binary_dilation(core,structure=np.ones((3,3)),iterations=9)&blue
+river=blue&~sea
+d=json.load(open('mapdata65.json'));H=d['H'];S=d['S']
+out=[]
+for s in S:
+    a,b=s['a'],s['b']
+    if a not in H or b not in H or not(H[a]['kind']=='land' and H[b]['kind']=='land'):continue
+    A,Bh=H[a],H[b];dx,dy=Bh['x']-A['x'],Bh['y']-A['y'];L=math.hypot(dx,dy);dx/=L;dy/=L;tx,ty=-dy,dx;half=L/math.sqrt(3)/2
+    mx,my=(A['x']+Bh['x'])/2,(A['y']+Bh['y'])/2;n=25;hit=0;best=[]
+    for i in range(n):
+        t=-half*0.8+2*half*0.8*i/(n-1);px=mx+tx*t;py=my+ty*t;hb=None
+        for l in range(0,23):
+            for sg in (1,-1):
+                y=int(round(py+dy*l*sg));x=int(round(px+dx*l*sg))
+                if river[y,x]:hb=l;break
+            if hb is not None:break
+        if hb is not None:hit+=1;best.append(hb)
+    out.append(dict(a=a,b=b,rv=hit/n,off=float(np.median(best)) if best else None,eng_river=bool(s['river']),eng_rail=bool(s['rail']),eng_strait=bool(s['strait']),eng_imp=bool(s['impassable']),eng_beach=bool(s['beach'])))
+json.dump(out,open('out/rivscan65.json','w'))
+yes=[x for x in out if x['eng_river']];no=[x for x in out if not x['eng_river'] and not x['eng_strait'] and not x['eng_imp'] and not x['eng_beach']]
+import statistics
+print(len(yes),len(no));print('yes rv percentiles',np.percentile([x['rv'] for x in yes],[5,10,25,50]))
+for th in (0.5,0.6,0.7,0.8,0.9):print(th,sum(1 for x in yes if x['rv']<th),sum(1 for x in no if x['rv']>=th))

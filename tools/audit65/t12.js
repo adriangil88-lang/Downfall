@@ -1,0 +1,10 @@
+process.env.ENGINE=__dirname+'/engine_dbg.js';
+const {loadDF}=require('./lib');const F=require('../audit63/forced');const {syncBeach}=require('../audit63/supcmp');const MOV=require('./mov64');
+const DF=loadDF();DF.__ctx.__SUPLOG=f=>console.log('PATH',JSON.stringify(f.path));
+const c={S:'2633',mh:'2733',X:'2734',terr:'mountains',r1:1,r2:0,w:'snow'};
+const g=DF.createGame('Campaign',1);F.clearBoard(DF,g);g.weather=c.w;for(const f of Object.values(g.fleets))f.area='Unused';for(const k in g.cityControl)g.cityControl[k]='SOV';
+const map=syncBeach(DF,g);const H=map.hexes;const s1=map.side(c.X,c.mh),s2=map.side(c.mh,c.S);H[c.mh].terrain=c.terr;s1.rail=!!c.r1;s2.rail=!!c.r2;
+const u=F.place(DF,g,c.X,{faction:'SOV',nation:'SU',type:null,notBadge:true});
+console.log(DF.R.supplied(g,map,u,{}));
+const M=MOV.build(DF,g);for(const n of M.adj(c.X))console.log('adj',c.X,n,JSON.stringify(M.side(c.X,n)).slice(0,120));
+console.log(JSON.stringify(u),JSON.stringify(DF.geo.unitDefs[u.gpid]).slice(0,400));

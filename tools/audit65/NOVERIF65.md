@@ -1,0 +1,26 @@
+# NOVERIF65 — casos sin resolver (audit65, oráculo BM)
+
+Cada punto: caso, motivo y qué se hizo (la mayoría de los límites de audit64 se han cerrado; lo que queda es de verdad no verificable por texto/imagen o es una lectura abierta).
+
+## Cerrados respecto a NOVERIF64 (ya no están pendientes)
+1. Pasos de Recruit (4) y Mechanize (OKW 1, OKH/SOV/Oeste 2): resueltos por las imágenes de los marcadores de orden (puntos) + texto 7.6/7.7; monitor `m65` (REC-STEPS/MECH-STEPS) en 27 partidas, 0 violaciones; mutantes R01-R05 con sonda.
+2. Raíl bajo banderas (3233|3332, 3528|3628) y las tres correcciones de v070: confirmados por imagen a resolución completa; río 2841|2842 confirmado (alta confianza).
+3. Ríos ambiguos 2735|2835 (Kuban) y 2219|2318 (Tíber): ahora en v072 (`engine_v072.js`).
+4. Mares de Hull/Cardiff, los 6 hexes de playa del UK y banderas de áreas (US+CA, UK, África=UK, Oriente Medio=NZ): comparados con la imagen, conformes.
+5. Elegibilidad de suministro del hex de rebase: modelo completo propio (`aph65.js`, 2 000 comparaciones, 0 diferencias).
+6. Retirada con grupos de 2, hex adicional, fortalezas y >2 hexes: modelo completo propio (`retreat65.js`, 0 diferencias en ≈61 000 comprobaciones).
+7. Los 61 casos de suministro «liberal ≠ conservadora»: eran un artefacto del oráculo truncado de audit64; con el modelo completo las tres lecturas coinciden en los 61 (motor = literal).
+
+## Pendientes
+1. **Rama «unidad sin camino de retirada ⇒ eliminada» (rb 8 Paso 6).** El libro dice «retreat of all surviving defending units, if a legal retreat path is available» pero no qué pasa con una unidad concreta de un grupo de 2 sin camino. El motor la elimina (`pc`, decisión antigua RULESAUDIT.md l.19). En 18 532 retiradas aleatorias el caso «unidad sola sin camino» no se dio (stuck=0; sólo `groupStuck`, 63 casos), así que esa rama sólo está contrastada con el texto, no por ejecución. Lectura abierta **OPEN-RETREAT-STUCK** (impacto bajo).
+2. **Control de hexes sin ciudad (A.2).** El libro dice «every land hex is controlled by one ideology or by no ideology» pero sólo define el cambio de control para ciudades. El motor (y mi modelo) usa la ideología más cercana si es única. `aph65`/`supfull65` dependen de esta lectura. **OPEN-A2-NONCITY-CONTROL.**
+3. **«Starting from the third hex» (11, Supply Path).** El motor traza ≤3 hexes de cualquier tipo y después sólo por raíl; la lectura «el tercer hex ya debe ir por raíl» (T3) difiere en 18 de 3 024 comparaciones de `supfull65` (0,6 %) y en 0 de los 61 casos de los ejemplos. Sin base textual para preferir T3 (el ejemplo 1 habla de un tramo terrestre «longer than 3 hexes»). **OPEN-SUP-3RD-HEX** (motor = literal).
+4. **Datos del grafo de mares y de las áreas fuera de mapa** (adyacencias, restricciones Gibraltar/Suez/Kiel, puertos de cada área) están leídos de los datos del bundle en `aph65.js`; sólo he cotejado por imagen Hull, Cardiff, Beirut/Basra/Suez/Capetown, las banderas de las 4 áreas y los 6 hexes de playa UK. El resto del grafo marítimo se verificó en audit61-63 (sea fuzz) pero no lo he re-escaneado en esta pasada.
+5. **Cartas de acción:** 85 de 86 están nominalmente cubiertas por audit61-65 (muestreo por tipo, A14 nuevo en `ordmon65`); la efectividad de cada una en TODAS las combinaciones de estado no se enumera (audit62: ≈41 cartas × ~200 estados). S9 sólo por equivalencia con S7/S8 (misma carta ×3).
+6. **Pista de combate opcional (O) y marcadores opcionales (Column/DRM):** ayudas físicas opcionales; el motor no las modela (no hay lógica que verificar).
+7. **Estrecho 2216|2316 y río del Tíber en v072:** son datos de mapa por imagen (confianza alta para el estrecho y el país de 2216, alta para el Kuban, media-alta para el Tíber); sus efectos de juego (+1 PM, +3 defensor al cruzar estrecho; +1 PM/+1 defensor río) los aplican las reglas ya verificadas, no hay sonda específica de ese lado.
+8. **Partidas:** 24 + 4 (v072) partidas con jugador de ofertas aleatorio (normal/extremo); no explora decisiones de avance con dos unidades salvo en `advprobe` (audit64) ni jugadas de Fate/cartas situacionales dirigidas.
+9. **Mutantes:** ver `RULESAUDIT_audit65.md` (equivalentes con su razón; ningún superviviente real sin sonda).
+10. **Lados con agua de estuario/lago sin río en los datos:** 3315|3415 (estuario del Escalda junto a Amberes; banda de agua con un ancho de río, sin etiqueta; el motor la trata como lado normal) y 4228|4229 (Neva/Ladoga, el lado lleva raíl y agua de lago por ambos lados). Imagen revisada a resolución completa (`w_3315_3415.png`, `w_4228_4229.png`): no hay base para añadir río o declarar impasable (A.3 exige mar a lo largo de TODO el lado) → **OPEN-SCHELDT-LADOGA-SIDES**, sin parche (misma familia que OPEN-LAKE-PEIPUS).
+11. **Elegibilidad de colocación aérea:** estados con Mulberry ocupado por unidades no occidentales y hexes con unidades de dos bandos son inalcanzables (artefactos de los estados aleatorios, contados en `mixed-skipped`).
+12. **Frases del libro sin lógica ejecutable** (129 definiciones/componentes, 21 ejemplos impresos no reproducibles como estado forzado: Suministro 1/2 y otros sí reproducidos en audit61-64; los demás siguen listados en NOVERIF61-64): ver `out/sentences65.tsv` (columna `cat`).
